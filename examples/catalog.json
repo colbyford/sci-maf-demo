@@ -1,0 +1,14 @@
+[
+  {
+    "id": "algal-modified-base",
+    "title": "A possible strand-specific modified base in Emiliania huxleyi",
+    "claim": "Genes of the alga Emiliania huxleyi may carry a modified base mainly on their sense strand.",
+    "sources": [
+      {
+        "id": "catalog",
+        "url": "https://conjectures.claude.com/genome-gazing/genetic-codes",
+        "summary": "The catalog describes sequencing read errors suggesting polymerase stalling at certain sites in native DNA, but rarely in cDNA copies. This is indirect evidence, not confirmation of the proposed modified base."
+      }
+    ]
+  }
+]
