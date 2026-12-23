@@ -58,7 +58,12 @@ python research.py --conjecture algal-modified-base --agents 3 --context outputs
   --output outputs/summary.md
 ```
 
-The application fetches the selected conjecture's page, then sends its text, the catalog entry, the question, any previous context, and agent reports to Foundry. Only provide context you are comfortable sending to that service. `--output` writes the Markdown brief as well as printing it; `--context` reads a previous brief as unverified background, not independent evidence. Use different paths for input and output to preserve the earlier brief. Reuse the same conjecture ID for follow-up questions. Listing the local catalog requires no Azure or network access.
+The `research.py` script fetches the selected conjecture's page, then sends its text, the catalog entry, the question, any previous context, and agent reports to Foundry.
+
+- `--output` flag writes the Markdown output as well as printing it
+- `--context` reads a previous brief as unverified background, not independent evidence.
+
+Use different paths for input and output to preserve the earlier brief. Reuse the same conjecture ID for follow-up questions.
 
 Progress messages appear on stderr, including page fetching, agent call starts and completions, synthesis, and a waiting message every 15 seconds while research is pending. Waiting messages confirm that the application is waiting, not that the model is making progress. The Markdown brief remains on stdout, so it can also be redirected to a file.
 
@@ -74,8 +79,8 @@ Prompt instructions are not a security boundary. The agents cannot browse beyond
 
 ## Local tests
 
+Using the following command, this will test and exercise the actual framework workflow with a fake chat client; no Azure credentials, model calls, or network access are needed.
+
 ```bash
 python -m unittest discover -s tests -v
 ```
-
-Tests exercise the actual framework workflow with a fake chat client; no Azure credentials, model calls, or network access are needed.
