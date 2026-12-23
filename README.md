@@ -16,6 +16,7 @@ Requires Python 3.11+, Azure CLI, a Microsoft Foundry project with Agent Service
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+
 az login
 export FOUNDRY_PROJECT_ENDPOINT="https://YOUR-RESOURCE.services.ai.azure.com/api/projects/YOUR-PROJECT"
 export FOUNDRY_MODEL="YOUR-MODEL-DEPLOYMENT"
@@ -26,7 +27,7 @@ python research.py --conjecture algal-modified-base --agents 5 \
   --question "Which uncertainties should a scientist investigate first?" > brief.md
 ```
 
-Model calls incur charges. The application sends the selected conjecture, source summaries, question, and reports to Foundry. Do not supply sensitive material without authorization. Azure authentication and service failures are surfaced, not replaced by mock output. Listing the local catalog requires no Azure access.
+The application sends the selected conjecture, source summaries, question, and reports to Foundry. Listing the local catalog requires no Azure access.
 
 ## Pick another conjecture
 
