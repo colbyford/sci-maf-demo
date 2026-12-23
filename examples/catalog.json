@@ -3,11 +3,64 @@
     "id": "algal-modified-base",
     "title": "A possible strand-specific modified base in Emiliania huxleyi",
     "claim": "Genes of the alga Emiliania huxleyi may carry a modified base mainly on their sense strand.",
+    "url": "https://conjectures.claude.com/genome-gazing/5",
     "sources": [
       {
         "id": "catalog",
         "url": "https://conjectures.claude.com/genome-gazing/genetic-codes",
         "summary": "The catalog describes sequencing read errors suggesting polymerase stalling at certain sites in native DNA, but rarely in cDNA copies. This is indirect evidence, not confirmation of the proposed modified base."
+      }
+    ]
+  },
+  {
+    "id": "shark-olfactory-receptors",
+    "title": "A possible overlooked shark olfactory receptor family",
+    "claim": "Many shark olfactory receptors may belong to a GPR139-like family.",
+    "url": "https://conjectures.claude.com/genome-gazing/22",
+    "sources": [
+      {
+        "id": "catalog",
+        "url": "https://conjectures.claude.com/genome-gazing/22",
+        "summary": "Genome assemblies and nose-tissue RNA data suggest that GPR139-like genes are abundant in sharks; their proposed olfactory function remains to be tested."
+      }
+    ]
+  },
+  {
+    "id": "linc03112-peptide",
+    "title": "A possible conserved peptide encoded by LINC03112",
+    "claim": "The human RNA LINC03112 may encode a peptide conserved across jawed vertebrates.",
+    "url": "https://conjectures.claude.com/genome-gazing/25",
+    "sources": [
+      {
+        "id": "catalog",
+        "url": "https://conjectures.claude.com/genome-gazing/25",
+        "summary": "Comparative genomes reveal a conserved short open reading frame, with some ribosome-footprinting evidence consistent with translation."
+      }
+    ]
+  },
+  {
+    "id": "ancestral-histidine-synthesis",
+    "title": "Possible ancestral histidine synthesis in early animals",
+    "claim": "The shared ancestor of sponges and cnidarians may have retained genes for histidine synthesis.",
+    "url": "https://conjectures.claude.com/genome-gazing/35",
+    "sources": [
+      {
+        "id": "catalog",
+        "url": "https://conjectures.claude.com/genome-gazing/35",
+        "summary": "Genome and transcript comparisons identify pathway genes in both groups, with shared intron positions suggesting a common origin."
+      }
+    ]
+  },
+  {
+    "id": "mammalian-hair-cell-genes",
+    "title": "Possible repeated loss of mammalian hair-cell genes",
+    "claim": "Five inner-ear hair-cell genes absent from humans may have been lost together in multiple mammalian lineages.",
+    "url": "https://conjectures.claude.com/genome-gazing/273",
+    "sources": [
+      {
+        "id": "catalog",
+        "url": "https://conjectures.claude.com/genome-gazing/273",
+        "summary": "Comparative mammalian genomes show correlated gene losses, and mouse RNA data associate these genes with vestibular hair cells."
       }
     ]
   }
