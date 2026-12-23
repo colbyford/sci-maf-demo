@@ -34,16 +34,22 @@ export FOUNDRY_PROJECT_ENDPOINT="https://YOUR-RESOURCE.services.ai.azure.com/api
 export FOUNDRY_MODEL="YOUR-MODEL-DEPLOYMENT"
 
 ## See available conjectures
-python research.py --list
+python research.py --list --catalog catalogs/catalog.json
 
 ## Perform an initial research briefing (with default concurrent orchestration)
-python research.py --conjecture algal-modified-base --agents 3 --output brief.md
+python research.py --conjecture algal-modified-base --agents 3 --output outputs/brief.md
 
 ## Using the previous brief, have a group of researcher agents investigate.
-python research.py --conjecture algal-modified-base --agents 5 --context brief.md \
+python research.py --conjecture algal-modified-base --agents 5 --context outputs/brief.md \
   --orchestration group_chat \
   --question "Investigate each of the uncertainties mentioned in the brief" \
-  --output investigation.md
+  --output outputs/investigation.md
+
+## Make a shorter summary of the investigation using a sequential orchestration
+python research.py --conjecture algal-modified-base --agents 3 --context outputs/investigation.md \
+  --orchestration sequential \
+  --question "Summarize the key findings and uncertainties" \
+  --output outputs/summary.md
 ```
 
 The application fetches the selected conjecture's page, then sends its text, the
