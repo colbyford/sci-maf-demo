@@ -138,26 +138,38 @@ class WorkflowTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_optional_toolbox_is_available_to_researchers_and_coordinator(self):
         class ToolClient(FunctionInvocationLayer, BaseChatClient):
-            def __init__(self):
+            def __init__(self, tool_calls_per_turn, check_sequential_history):
                 super().__init__()
                 self.initial_options = []
+                self.tool_calls_per_turn = tool_calls_per_turn
+                self.check_sequential_history = check_sequential_history
 
             def _inner_get_response(self, *, messages, stream, options, **kwargs):
                 async def respond():
+                    synthesis = "Synthesize the researcher" in options["instructions"]
                     if messages[-1].role == "tool":
-                        text = "# Synthesized brief" if "Synthesize the researcher" in options["instructions"] \
-                            else "Assessment using lookup_source"
-                        return ChatResponse(messages=[Message("assistant", [text])])
-                    self.initial_options.append(options)
+                        call_id = messages[-1].contents[0].call_id
+                        step = int(call_id.rsplit("-", 1)[1]) + 1
+                        if synthesis or step > self.tool_calls_per_turn:
+                            text = "# Synthesized brief" if synthesis else "Assessment using lookup_source"
+                            return ChatResponse(messages=[Message("assistant", [text])])
+                    else:
+                        if self.check_sequential_history and self.initial_options and not synthesis:
+                            if any(content.type != "text" for message in messages for content in message.contents):
+                                raise RuntimeError("The provider rejected replayed tool artifacts")
+                        self.initial_options.append(options)
+                        step = 1
                     return ChatResponse(messages=[Message("assistant", [
+                        "I will look up a source before reporting.",
                         Content.from_function_call(
-                            f"call-{len(self.initial_options)}", "lookup_source", arguments={"query": "evidence"}
+                            f"call-{len(self.initial_options)}-{step}", "lookup_source", arguments={"query": "evidence"}
                         )
                     ])])
                 return respond()
 
         for mode in ("concurrent", "sequential", "group_chat"):
             with self.subTest(orchestration=mode):
+                agents = {"concurrent": 2, "sequential": 3, "group_chat": 5}[mode]
                 endpoint = "https://account.services.ai.azure.com/api/projects/project"
                 methods = []
                 calls = []
@@ -205,7 +217,10 @@ class WorkflowTests(unittest.IsolatedAsyncioTestCase):
                     )
 
                 http_factory = httpx2.AsyncClient
-                client = ToolClient()
+                client = ToolClient(
+                    tool_calls_per_turn=3 if mode == "group_chat" else 1,
+                    check_sequential_history=mode == "sequential",
+                )
                 foundry = AsyncMock()
                 foundry.__aenter__.return_value = client
                 credential = AsyncMock()
@@ -220,9 +235,13 @@ class WorkflowTests(unittest.IsolatedAsyncioTestCase):
                          transport=httpx2.MockTransport(respond), **kwargs
                      )), \
                      patch("sys.stderr", new_callable=io.StringIO):
-                    brief = await research(load_catalog(DEFAULT_CATALOG)[0], 2, "Assess", orchestration=mode)
+                    brief = await research(load_catalog(DEFAULT_CATALOG)[0], agents, "Assess", orchestration=mode)
                 self.assertIn("# Synthesized brief", brief)
-                self.assertEqual(len(calls), 5 if mode == "group_chat" else 3)
+                self.assertEqual(len(calls), 31 if mode == "group_chat" else agents + 1)
+                if mode == "group_chat":
+                    contributions = brief.split("## Researcher contributions", 1)[1]
+                    self.assertEqual(contributions.count("Assessment using lookup_source"), 10)
+                    self.assertNotIn("I will look up a source before reporting.", contributions)
                 self.assertTrue(all(
                     any(item.name == "lookup_source" for item in options["tools"])
                     for options in client.initial_options
@@ -524,7 +543,8 @@ class WorkflowTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn("# Synthesized brief", brief)
                 if mode == "sequential":
                     self.assertEqual(agents, ["researcher_1", "researcher_2"])
-                    self.assertEqual(client.calls[1][-1].text, "Assessment 1")
+                    self.assertTrue(any(message.text == "Assessment 1" for message in client.calls[1]))
+                    self.assertEqual(client.calls[1][-1].role, "user")
                 elif mode == "group_chat":
                     self.assertEqual(agents, ["researcher_1", "researcher_2", "researcher_1", "researcher_2"])
                     self.assertTrue(any(message.author_name == "researcher_2" for message in client.calls[2]))

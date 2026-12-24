@@ -19,8 +19,8 @@ from urllib.request import Request, urlopen
 
 import httpx2
 from agent_framework import (
-    Agent, AgentContext, AgentExecutorResponse, AgentMiddleware, AgentResponse, MCPStreamableHTTPTool, Message,
-    SupportsChatGetResponse, Workflow,
+    Agent, AgentContext, AgentExecutor, AgentExecutorResponse, AgentMiddleware, AgentResponse,
+    MCPStreamableHTTPTool, Message, SupportsChatGetResponse, Workflow,
     WorkflowBuilder, WorkflowContext, executor,
 )
 from agent_framework.foundry import FoundryChatClient
@@ -366,15 +366,30 @@ def build_alternative_workflow(
         raise ValueError(f"{orchestration} requires at least 2 researchers")
     researchers = create_researchers(client, agents, orchestration, progress, toolbox)
     if orchestration == "sequential":
-        return SequentialBuilder(participants=researchers, output_from="all").build()
-    if orchestration == "group_chat":
+        def text_context(messages: list[Message]) -> list[Message]:
+            # Provider-specific tool state belongs to the researcher that produced it.
+            return [
+                Message(role=message.role, contents=[message.text], author_name=message.author_name)
+                for message in messages
+                if message.text.strip() and (message.role == "user" or is_contribution(message))
+            ]
+
+        return SequentialBuilder(
+            participants=[
+                AgentExecutor(
+                    researcher, context_mode="custom", context_filter=text_context, ensure_trailing_user_turn=True,
+                )
+                for researcher in researchers
+            ],
+            output_from="all",
+        ).build()
+    if orchestration in ("sequential", "group_chat"):
         def select_speaker(state: GroupChatState) -> str:
             participants = list(state.participants)
             return participants[state.current_round % len(participants)]
 
         return GroupChatBuilder(
             participants=researchers, selection_func=select_speaker,
-            termination_condition=lambda messages: sum(is_contribution(m) for m in messages) >= 2 * agents,
             max_rounds=2 * agents, output_from="all",
         ).build()
     if orchestration == "handoff":
@@ -496,10 +511,14 @@ async def research(
                 return outputs[0]
             reports = []
             manager_reports = []
-            researcher_names = {f"researcher_{i + 1}" for i in range(agents)}
+            researcher_names = [f"researcher_{i + 1}" for i in range(agents)]
             for output in outputs:
                 if isinstance(output, AgentResponse):
-                    for message in output.messages:
+                    messages = output.messages
+                    if orchestration == "group_chat":
+                        # One AgentResponse is one turn, even when it contains multiple tool exchanges.
+                        messages = messages[-1:]
+                    for message in messages:
                         if not is_contribution(message, include_handoff=orchestration == "handoff"):
                             continue
                         if message.author_name in researcher_names:
@@ -514,8 +533,11 @@ async def research(
                 raise RuntimeError("The workflow returned no researcher contributions")
             if orchestration == "sequential" and len(reports) != agents:
                 raise RuntimeError("The sequential workflow did not return every researcher's report")
-            if orchestration == "group_chat" and len(reports) != 2 * agents:
-                raise RuntimeError("The group chat did not complete both discussion rounds")
+            if orchestration == "group_chat" and [report["agent"] for report in reports] != researcher_names * 2:
+                raise RuntimeError(
+                    "The group chat did not complete both discussion rounds in order "
+                    f"(received {len(reports)} of {2 * agents} final contributions)"
+                )
             if orchestration == "handoff" and len({report["agent"] for report in reports}) < 2:
                 raise RuntimeError("The handoff workflow did not transfer to another researcher")
             if result.get_request_info_events():
