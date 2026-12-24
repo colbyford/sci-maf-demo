@@ -13,8 +13,8 @@ These are local Agent Framework agents using `FoundryChatClient` to call a model
 Select a mode with `--orchestration`:
 
 - `concurrent` (default): independent assessments in parallel, useful for an initial brief. A single researcher uses a direct workflow edge.
-- `sequential`: researchers build on earlier contributions in a fixed order.
-- `group_chat`: researchers discuss one another's work in round-robin order for two turns each; useful for a follow-up question.
+- `sequential`: researchers build on earlier written assessments in a fixed order. Tool calls and raw results stay within the researcher turn that produced them.
+- `group_chat`: researchers discuss one another's work in round-robin order for two turns each; useful for a follow-up question. Each turn contributes one final assessment, regardless of how many tools the researcher calls.
 - `handoff`: researchers delegate to later-numbered researchers using model tool calls. At least two researchers and a model that supports function calling are required; handoffs are one-way and autonomous turns are bounded.
 - `magentic`: a manager plans and delegates work dynamically, subject to round and reset limits.
 
