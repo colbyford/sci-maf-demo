@@ -6,372 +6,339 @@ Research question: What are the key uncertainties and next research questions?
 
 Conjecture page: https://conjectures.claude.com/genome-gazing/5
 
-# Research Brief: A Possible Strand-Specific Modified Base in *Emiliania (Gephyrocapsa) huxleyi*
+# Research Brief: A possible strand‑specific modified base in *Emiliania huxleyi* (*Gephyrocapsa huxleyi*)
 
-**Conjecture ID:** `algal-modified-base` · **Status:** Unconfirmed hypothesis
-**Prepared from:** one conjecture page, one catalog entry, and three internal analyst reports
-
-> **Provenance and limits of this brief.** No literature search, database query, data reanalysis, or experimental validation was performed in producing this document. All substantive content derives from the fetched conjecture page [conjecture-page] and its catalog entry [catalog], which were treated as untrusted claim documents rather than verified findings. The numbered references (refs 1–15) appear only as one-line summaries on the conjecture page; none were independently retrieved or checked. The three analyst reports are unverified context, not independent evidence — their convergence on similar concerns reflects shared source material, not replication. **Human expert review is required before any statement here is treated as a finding.**
+**Conjecture ID:** `algal-modified-base`
+**Status:** Unconfirmed conjecture. No direct chemical evidence exists. Human expert review required.
 
 ---
 
 ## 1. The conjecture and its uncertainty
 
-**Claim.** Genes of the haptophyte alga *Emiliania huxleyi* (now *Gephyrocapsa huxleyi*) may carry an unidentified modified base — other than ordinary 5-methylcytosine — predominantly at C–T dinucleotides on the **sense (coding, non-transcribed) strand** [conjecture-page].
+**Claim.** Genes of the haptophyte alga *Emiliania huxleyi* (now *Gephyrocapsa huxleyi*) may carry an unidentified modified base — distinct from ordinary 5‑methylcytosine — located mainly on the **sense (coding, non‑template) strand**, preferentially at C‑T dinucleotides (CTT/CTC contexts) [conjecture-page].
 
-**Why it would matter if true.** Most characterized DNA marks (notably CG methylation) are symmetric across both strands. A mark confined largely to the non-transcribed strand would make the coding strand chemically as well as functionally distinct, and would invite mechanistic hypotheses about directional control of transcription [conjecture-page].
+**Why it would matter.** Nearly all well‑characterised DNA marks (notably CpG methylation) are symmetric across both strands. A mark confined to one strand of a gene would mean the coding and template strands differ chemically as well as functionally, with possible roles in directional transcription control [conjecture-page].
 
-**Current epistemic status.** The catalog itself states that the evidence is "indirect evidence, not confirmation of the proposed modified base" [catalog]. All three analysts independently reached a compatible judgment: this is a well-posed, multi-assay-suggestive hypothesis, not an established modification. **No direct chemical detection of any non-canonical base in *E. huxleyi* DNA is reported anywhere in the supplied material** — no mass spectrometry, no antibody enrichment, no modification-specific enzymatic assay.
-
----
-
-## 2. Reported evidence (as asserted on the source page)
-
-All figures below are *as reported* on [conjecture-page]; none were verified.
-
-### 2.1 PacBio insertion ("stall") asymmetry
-- In single-pass subreads of native, unamplified *Emiliania* DNA, long (≥20 nt) A-rich insertions at exonic C–T dinucleotides occurred 303 times on the sense strand vs. 10 on the template strand in one sample (157 vs. 6.6 per 10⁵ sites; ~24×).
-- The bias persisted under 7-mer-matched strand comparison (arguing against local sequence composition) and recurred in a second isolate (RCC1216).
-- In PCR-amplified Iso-Seq cDNA from the same strain, the excess nearly vanished: 62 observed vs. 1.2 expected across 162 shared transcripts; ~0.7% retention (95% interval −0.1% to 1.5%) in a same-instrument comparison.
-
-### 2.2 Bisulfite resistance
-- Across three runs from two subclones, cytosines in CTT/CTC resisted conversion ~3–4× more often on the sense strand (7.8–15.6 vs. 2.5–4.1 per 10³), beyond the first ~900 nt of genes; other CHH contexts showed little strand difference.
-- Resistant sites recurred between subclones and concentrated ~35 nt past inferred nucleosome centers — the *opposite* of the linker enrichment reported for CG methylation in diverse eukaryotes (ref 8, as summarized).
-- The prior study of the same organism had deemed CHH methylation (0.4–0.6%) negligible (ref 7, as summarized).
-
-### 2.3 Cross-assay co-localization (the most informative single result)
-- PacBio stall rates tracked bisulfite resistance at CTT: 293 stalls per 10³ passes at highly resistant CTT (20–50% unconverted) vs. 8 at rarely resistant CTT (0–2%).
-- Methylated CG sites — also bisulfite-resistant — gave only 2 stalls per 10³ passes. This internal control holds "resistant cytosine" constant while varying chemistry, and is the strongest argument against ordinary 5mC as the stalling species [conjecture-page].
-
-### 2.4 Nanopore errors (weak)
-- Excess basecalling errors at bisulfite-resistant cytosines favored the sense strand by 59 per 10³ (interval 25–88) in analysis 1 — the only one of three analyses meeting the prespecified ≥30 threshold. Analysis 3 gave 22 (8–35); analysis 2 used different sites.
-
-### 2.5 Comparative phylogeny (incoherent)
-- Four haptophyte relatives showed no clear signal. Some dinoflagellates and *Euglena* showed sense-strand stall biases — but often at a **different motif (TCT)**. A candidate glycosyltransferase association rests on ~3 coral-symbiont lines, one of which was inconclusive [conjecture-page].
+**Where the uncertainty lies.** The entire evidentiary base consists of *sequencing error‑rate anomalies* — PacBio insertion errors, bisulfite non‑conversion, nanopore basecalling errors. Each of these is an indirect readout. As the catalog source itself states, this is "indirect evidence, not confirmation of the proposed modified base" [catalog]. The conjecture also stacks several independent inferential steps: (i) A‑rich insertions indicate polymerase stalling; (ii) stalling reflects a template feature absent from copies; (iii) that feature is a *covalent base modification* rather than damage, an adduct, or secondary structure; (iv) the modification sits on the C rather than the adjacent T; (v) it is novel rather than a known mark; (vi) it is strand‑asymmetric *in vivo* rather than asymmetrically *detected*. The title already presupposes (iii)–(vi). All three contributing researchers converged on step (iii) as the weakest link.
 
 ---
 
-## 3. Inference chain and where it is load-bearing
+## 2. Evidence as reported (source‑cited; not independently verified)
 
-The argument proceeds through several separable steps, each with credible alternatives:
+All figures below come from [conjecture-page] and were **not** re‑derived by me or, by their own account, by any of the three contributing researchers. None of them accessed SRA, re‑ran alignments, or reproduced any statistic.
 
-| Step | Inference | Weakest link |
-|---|---|---|
-| 1 | Long A-rich insertions = polymerase stalls | Mechanistically unexplained; established SMRT modification detection uses interpulse durations, not 20–200 nt homopolymeric insertions (ref 5, as summarized) |
-| 2 | Stalls = a property of native DNA absent from copies | Supported by cDNA comparison, but the control is confounded (§4.1) |
-| 3 | That property = a **base modification** (not damage, nick, adduct, or structure) | **Not established by any reported control** |
-| 4 | The modification is **novel**, not 5mC | Supported by the CG control; does not exclude 5hmC, 5hmU, base J, N4-mC, or the algal TET product (refs 9–11, 13, as summarized) |
-| 5 | It sits on the **C** of C–T | Page concedes insertions cannot localize C vs. adjacent T |
-| 6 | It is **sense-strand-specific** | Undermined by the page's own note that template-strand rates ran ~2× cDNA in two of three estimates — breaking a prespecified threshold of ≤1.5× |
+| Assay | Reported observation |
+|---|---|
+| PacBio native subreads | Exonic C‑T sites: 303 A‑rich insertions (≥20 nt) on sense strand vs 10 on template (SRR19374714); 157 vs 6.6 per 10⁵ positions; reproduced in a second isolate (RCC1216) |
+| PacBio cDNA control | Across 162 shared transcripts, 62 native sense‑strand insertions vs 1.2 expected at cDNA rate; same‑instrument comparison retained 0.7% of excess (95% CI −0.1 to 1.5%) |
+| Bisulfite | Beyond first 900 nt of genes: CTT resistance 7.8–15.6 per 10³ C on sense vs 2.5–4.1 on template; concordant between subclones; concentrated ~35 nt past inferred nucleosome centres |
+| Stall–resistance coupling | Highly bisulfite‑resistant CTT (20–50%): 293 stalls per 10³ passes; rarely resistant CTT (0–2%): 8; methylated CG: 2 |
+| Nanopore | Sense‑minus‑template excess error at resistant sites: Δ = 59 (CI 25–88) in analysis 1; Δ = 22 (8–35) in analysis 3, against a pre‑set threshold of ≥30; analysis 2 used different sites |
+| Cross‑taxon | *Euglena* 16× at CTT (genome alignments); *Prorocentrum* 1.9–11×; TCT‑centred signals in four dinoflagellates; no clear signal in four haptophyte relatives |
 
-Steps 3 and 6 are the most load-bearing and least supported.
-
----
-
-## 4. Alternative explanations
-
-### 4.1 Control mismatch: cDNA is not the right amplification control
-The comparison is native genomic DNA vs. **PCR-amplified cDNA**, which differ simultaneously in template source, reverse transcription, amplification, insert length, intron content, poly(A) content, library chemistry, and partly instrument (RS II vs. Sequel) [conjecture-page]. Loss of signal in cDNA is consistent with *any* property of native nuclear DNA. All three analysts converged on the same missing control: **whole-genome-amplified (WGA) genomic DNA from the same extraction, same kit, same instrument.**
-
-### 4.2 Strand-specific damage rather than an enzymatic mark
-Transcription-coupled damage is flagged on the page itself as a limitation (ref 6). Transcription-coupled repair preferentially clears the template strand (ref 15), which would produce the observed polarity without any writer enzyme. Note a useful discrimination: *deamination* specifically (C→U) would read as **converted**, not bisulfite-resistant, so simple deamination is a poor fit — but other ssDNA-specific adducts and oxidative lesions are not excluded. Damage could also arise during culture, extraction, or storage; no provenance details are reported.
-
-### 4.3 Nicks, gaps, abasic sites, or embedded ribonucleotides
-All stall strand-displacing polymerases, all are erased by amplification, and several are chromatin- and sequence-patterned (hence reproducible between subclones). Importantly, nick and rNMP distributions are asymmetric with respect to the **replication** strand; because gene orientation often correlates with replication direction, a replication-strand asymmetry can masquerade as a transcription-strand one. No replication-direction data for this organism appear in the inputs.
-
-### 4.4 R-loop / displaced-ssDNA chemistry
-During transcription the sense strand is the displaced, single-stranded strand and is differentially susceptible to adduct formation — reproducing the exact polarity, the transcription linkage, and the loss on amplification (cf. AID acting on exposed non-template DNA, ref 14).
-
-### 4.5 Bisulfite conversion artifact
-Incomplete conversion from re-annealing and secondary structure is the classic false positive for non-CG "methylation." Post-conversion the two strands are no longer complementary, so conversion efficiency *and* mappability can differ by strand at C-rich/T-rich motifs such as CTT/CTC. The reported 0.8–1.6% resistance lies in the range the original study attributed to noise (ref 7). Critically, **the unexpected nucleosome-*interior* enrichment has a mundane reading**: nucleosome-protected DNA converts less efficiently. Whether that periodicity is biology or accessibility chemistry is a pivotal open question.
-
-### 4.6 Counting / post-hoc filter artifact
-The A-rich (≥50% A) filter is explicitly post hoc [conjecture-page]. If insertion sequences were evaluated in reference rather than read orientation, insertions in reverse-aligned reads become T-rich and would be silently dropped, manufacturing one-sided excess. The page's own *Euglena* counterexample is a warning sign: that bias **vanished** under unfiltered counting, and persisted in a run **labeled amplified**. The 24× "any-composition" genome-alignment figure mitigates this but does not dispel it (the transcript-alignment figure drops to 2.5×).
-
-### 4.7 A known modification rather than a new one
-5hmC (reported mildly sense-biased in mammalian brain, ref 1), glucosylated 5hmU / base J (refs 11, 13), 5hmU (ref 10), the vitamin-C-derived algal TET product (ref 9), or N4-methylcytosine would all plausibly stall polymerases more than 5mC and resist bisulfite. Bisulfite cannot discriminate among them.
-
-### 4.8 A modified thymine, not a cytosine
-Conceded on the page. Given base J in *Euglena* and 5hmU in *Breviolum*, the "C–T motif" may be T-centred.
+**Prior literature cited on the page** (unverified by me beyond the two checks in §5): sense‑strand bias of 5hmC in mammalian brain [1]; strand‑biased nanopore signals in *Trypanosoma* [2]; contested asymmetric methylation in *Plasmodium* [3][4]; SMRT kinetic detection of modified bases [5]; transcription‑coupled deamination asymmetry [6]; the *G. huxleyi* WGBS study reporting 0.4–0.6% CHH as negligible [7]; linker‑clustering of CG methylation [8]; algal TET‑catalysed 5‑glyceryl‑methylcytosine [9]; 5hmU and base J in dinoflagellates and *Euglena* [10][11].
 
 ---
 
-## 5. Internal inconsistencies and analytic degrees of freedom
+## 3. Alternative explanations
 
-- **Quantitative discordance:** bisulfite implies only ~⅓–½ the modified-base density implied by stalls [conjecture-page].
-- **Implausibly high per-site block rate:** 293 stalls per 10³ passes at resistant CTT should leave visible genome-wide coverage, read-length, and assembly signatures; none are reported.
-- **Broken pre-registration:** the preset "template-strand rate ≤1.5× cDNA" threshold was exceeded (~2×) in two of three estimates — which, if the template strand is also marked, makes the headline 24× an upper bound of unclear meaning.
-- **Forking paths / multiplicity:** many species, three motifs (CTT, CTC, TCT), three nanopore analyses with one clearly positive, a post hoc composition filter, an ad hoc ">900 nt" window. No multiplicity correction is described.
-- **Possible circularity:** "inferred nucleosome centers" and resistance calls may derive from overlapping data; nucleosome-phased signals are also a known signature of damage and digestion/mapping artifacts.
-- **Strand assignment depends on a different strain's transcripts** (poly(A), longest ORF). Antisense transcription and overlapping genes add misassignment noise — generally diluting rather than creating bias, but the magnitude is unbounded.
-- **Phylogenetic incoherence:** absence in four close haptophyte relatives alongside presence in distant algae at a different motif is odd for a lineage-specific enzymatic mark, but expected for an artifact driven by library/instrument/sample-prep differences.
+The three researchers independently identified an overlapping set. Note that their agreement is **not** independent evidence — they read the same page and used similar search tools.
 
----
-
-## 6. Points of agreement and disagreement among analysts
-
-**Agreement (note: shared sources, not independent corroboration):**
-- The central missing experiment is a WGA genomic-DNA control, not a cDNA control.
-- No chemical identification exists; LC-MS/MS is the decisive first wet-lab test.
-- Damage vs. modification is the leading unresolved alternative.
-- The CG-vs-CTT stall contrast is the strongest internal control reported.
-- The post hoc A-rich filter is a material risk to the headline effect size.
-
-**Differences in emphasis:**
-- Researcher 2 placed greatest weight on a **counting/orientation artifact** as the cheapest decisive check; Researchers 1 and 3 weighted **transcription-coupled damage** higher.
-- Researcher 3 regarded the three-assay convergence as "more than one would expect from a single artifact class"; Researcher 2 argued the residual space of non-modification explanations (strand-asymmetric, covalent-or-structural, amplification-erased, sequence/chromatin-reproducible) remains large.
-- Researcher 3 saw the nucleosome result as a pivotal, genuinely open question; Researcher 1 and 2 leaned toward reading it as an accessibility artifact.
+1. **Known PacBio artifact classes.** Long A‑rich insertions in CLR subreads overlap with documented failure modes: homopolymer slippage, missed/half adapters producing spurious inserts, template switching, and foldback/chimeric reads. Raw subreads are indel‑dominated at ~10–15% error, which makes rare long‑insertion counts artifact‑prone.
+2. **Post hoc filter / forking paths.** The page states explicitly that the ≥50% A filter was **post hoc** [conjecture-page]. The strand ratio was computed on the same data that motivated the filter. Combined with multiple species, multiple motifs (CTT, CTC, TCT) and several analysis variants, this is a serious multiple‑comparisons concern.
+3. **Compositional asymmetry not removed by 7‑mer matching.** The 7‑mer control constrains local context but not the composition of the 20–200 nt neighbourhood where slippage partners live. Coding strands are compositionally skewed (codon bias, A‑rich Lys/Asn codons, purine skew), so an A‑rich artifact could be sense‑biased by sequence alone.
+4. **Orientation‑definition circularity.** "Sense" is defined by poly(A) tails and longest ORFs from a *different strain's* transcripts [conjecture-page]. The signal is A‑rich insertions. Residual poly(A) material, internal priming, or mismapped A‑tract reads would correlate with orientation by construction.
+5. **Transcription‑coupled DNA damage / ssDNA chemistry.** Cytosine deamination, oxidative or alkylative lesions, abasic sites and nicks on the transiently single‑stranded non‑template strand would all (i) be sense‑biased, (ii) stall polymerases, (iii) resist or mimic bisulfite behaviour, and (iv) vanish on amplification. R‑loops specifically expose the sense strand. The page acknowledges this [conjecture-page, Limitations] but does not discriminate against it. This is the leading rival hypothesis.
+6. **Secondary structure.** Structured ssDNA (hairpins, G4s) causes incomplete bisulfite conversion, stalls polymerases, and perturbs nanopore current — potentially generating all three signatures with the same polarity and the same disappearance upon amplification.
+7. **Bisulfite conversion‑efficiency floor.** The 0.4–0.6% CHH level cited from [7] is within the range of typical incomplete‑conversion backgrounds.
+8. **Nanopore basecaller asymmetry.** k‑mer models are intrinsically strand‑asymmetric, giving "excess error on sense strand" a non‑biological baseline; and the sites were *selected* by bisulfite behaviour, which may enrich for sites that are hard to call for shared sequence reasons.
+9. **Contamination.** *E. huxleyi* cultures are often non‑axenic and may carry EhV; bacterial genomes are rich in 6mA/4mC. Partly mitigated by exon anchoring, but not explicitly excluded.
+10. **Known modified thymines.** PacBio insertions cannot localise to the C versus the adjacent T. 5hmU and base J are documented in *Euglena* and dinoflagellates [10][11], and the page concedes the TCT signals may be a different mark entirely.
 
 ---
 
-## 7. Prioritized research questions and conceptual next steps
+## 4. Internal tensions and disagreements
 
-Ordered by decisiveness per unit cost. All are stated conceptually; none constitute laboratory protocols.
+The three researchers **agreed** on the main diagnosis (coherent anomaly, no chemistry, artifact explanations not excluded) and on LC‑MS/MS as the decisive missing test. They differed mainly in emphasis on the best *next computational* step:
 
-**Tier 1 — computational, no new data required**
-1. **Orientation audit of insertion calling.** Does the asymmetry survive a filter-free recount with insertion composition tabulated strictly in read orientation, and under a T-rich filter? Report the full effect-size surface across length and A-content thresholds, repeat-masking variants, and a second aligner, rather than a single preset.
-2. **Kinetics instead of insertions.** Where CCS/HiFi data exist, do PacBio interpulse-duration ratios — the established modification readout (ref 5) — reproduce the sense-strand CTT bias? Absence of a kinetic signature would point toward damage or alignment artifact.
-3. **Transcription vs. replication geometry.** Does signal density scale with per-gene expression (damage model) or not (hard-coded mark)? Does the bias follow transcription orientation or replication-fork polarity? Is signal confined to genes at all — what happens in intergenic DNA, transposons, rDNA, and at bidirectional promoters where "sense" is ambiguous?
-4. **Mutational-signature test.** A damaged/modified C subject to hydrolytic deamination should leave a strand-asymmetric C→T footprint in within-species polymorphism and between-strain divergence; a faithfully maintained enzymatic mark should not.
-5. **Nanopore signal-level (squiggle) analysis** to localize current deviation to the C vs. the adjacent T — the most direct available route to the C/T question. *Whether raw signal (FAST5/POD5) is public for ERR17172024/25 must be checked and stated; this is currently unknown.*
+- **Researcher 1** prioritised a within‑molecule test: the SMRTbell is a closed circle, so consecutive subreads from one ZMW alternate strands; asking whether the same site stalls on one pass‑direction but not the other removes molecule‑, library‑ and locus‑level confounders. They judged this the strongest untried in‑silico discriminator.
+- **Researcher 2** prioritised **whole‑genome amplification of the same native genomic DNA** on the same chemistry as the correct amplification control — arguing cDNA is not a substitute — plus synthetic unmodified templates with matched 7‑mers.
+- **Researcher 3** prioritised **interpulse‑duration (IPD) analysis** against an amplified kinetic control (the canonical SMRT approach [5]), plus orientation‑permutation nulls and nanopore native‑vs‑WGA current comparison.
 
-**Tier 2 — new data, modest scope**
-6. **WGA genomic-DNA control** from the same strain, extraction, kit, and instrument. Single most valuable missing resource; isolates "amplification" from "template type."
-7. **MNase-seq from the same cultures** to replace inferred nucleosome positions, testing whether the nucleosome-interior result is biology or bisulfite accessibility.
-8. **Orthogonal conversion chemistry** (enzymatic conversion, TAPS, oxidative bisulfite, ACE-seq) plus WGA-DNA conversion controls, to separate true modification from conversion artifact and to begin distinguishing 5mC / 5hmC / other species.
+These are complementary rather than contradictory, and together define a reasonable triage.
 
-**Tier 3 — decisive chemistry and genetics**
-9. **Nucleoside LC-MS/MS** of *E. huxleyi* genomic DNA (with rigorous RNA removal): is any non-canonical deoxynucleoside present at the ~10⁻³–10⁻² per-C abundance implied? Absence at that level would falsify the core claim.
-10. **Lesion vs. mark.** Does enzymatic damage-removal treatment of native DNA, or DNA from transcriptionally attenuated/stationary-phase cells, abolish the sense-strand excess?
-11. **Writer identification.** Systematic homology and phyletic-profiling search across haptophyte genomes for TET/JBP-like dioxygenases, glycosyltransferases, and DNMT families, cross-referenced against which species show signal. The current glycosyltransferase association (n≈3, one inconclusive) is far too thin. *Note: routine transformation of* E. huxleyi *is, to the analysts' knowledge, not established — this should be confirmed before knockout designs are proposed.*
-12. **Only then, functional questions** (one-way antisense-transcription barrier; transcription-guided deposition vs. template-strand erasure). The analogies to base J (ref 13) and strand-specific lesion blocking (ref 12) are apt, but these proposals presuppose the mark's existence and should not be presented as independent motivation.
+**Tensions internal to the conjecture itself:**
+
+- **Quantitative mismatch.** Bisulfite implies only ~⅓–½ the modified‑base density implied by stalls [conjecture-page, Limitations]. Unexplained 2–3× disagreement between two assays of the same entity is a warning sign.
+- **"Strand‑specific" may be too strong.** The template strand showed ~2× the cDNA insertion rate in two of three estimates [conjecture-page], which pushes the claim toward "strand‑biased."
+- **Nucleosome localisation is backwards for an enzymatic mark.** Resistant sites cluster ~35 nt past nucleosome centres, not in linkers where CG methylation clusters [8]. This is equally or more consistent with an accessibility/conversion artifact — especially since nucleosome occupancy is partly sequence‑predictable and MNase has A/T cleavage bias. How nucleosome centres were "inferred" is not stated on the page.
+- **Nanopore arm is partial.** Pre‑specified Δ ≥ 30 was met in one of three analyses (59), missed in another (22), and analysis 2 used different sites with no result reported.
+- **Phylogenetic incoherence.** Four close haptophyte relatives show nothing while distant *Euglena* and dinoflagellates show something, at a different motif. This fits a method‑/composition‑dependent artifact more readily than a conserved mark — though lineage‑restricted marks with rapid turnover are not impossible.
+- ***Euglena* counter‑evidence.** The bias vanished when all insertions were counted, and one run labelled "amplified" retained it [conjecture-page].
+- **Glycosyltransferase lead is n ≈ 3** (two disrupted lines lacking bias, one inconclusive) — hypothesis‑generating only.
 
 ---
 
-## 8. Explicitly missing information
+## 5. What I actually did (tool use and its limits)
 
-- Any mass-spectrometric nucleoside composition for *E. huxleyi* DNA — none cited; absent this, no modified base has been shown to exist in this organism at all.
-- WGA genomic-DNA control; matched native-DNA PacBio with released kinetics.
-- Nanopore data for the *same* strain used in the PacBio and bisulfite work (three different strain sets currently underpin three assays).
-- MNase-seq; replication-direction data (OK-seq/Repli-seq).
-- DNA extraction/storage provenance, axenicity, ploidy, life-cycle stage of cultures.
-- Multiplicity-corrected effect sizes; analysis code for insertion calling.
-- Deeper, chemistry-matched sampling of close haptophyte relatives to test whether negatives are real or assay-limited.
+I used `tool_search` (twice; one call failed) and then **two `web_search` calls**: one on the Zhang & Read *G. huxleyi* WGBS paper, one on LC‑MS/MS detection of modified nucleosides with amplified‑DNA controls. I did **not** access SRA, run any alignment, reproduce any statistic, or perform any experiment. I did not read the primary text of any cited reference.
 
----
+Findings and their limits:
 
-## 9. Safety, ethics, and review considerations
+- The Zhang & Read G3 paper exists as described in reference [7]: "Integration of DNA methylation and gene expression analysis in *Gephyrocapsa huxleyi*…", G3 16(7):jkag076 — https://academic.oup.com/g3journal/article/16/7/jkag076/8688203. **However, the search summary states that CHH methylation was *not* emphasised in the abstract/summaries, and I could not confirm the specific 0.4–0.6% CHH figure** that the conjecture page attributes to this paper. Researcher 1 reported the same inability to confirm it. This number is load‑bearing for the bisulfite argument and should be checked against the paper's full text/supplement.
+- LC‑MS/MS with enzymatic hydrolysis, isotope‑dilution internal standards, and an unmodified (e.g. amplified) DNA matrix as baseline control is the established general approach for detecting and quantifying rare or novel modified nucleosides (e.g. https://experiments.springernature.com/articles/10.1007/978-1-0716-0876-0_8; https://www.sciencedirect.com/science/article/pii/S016599362300393X). The search also returned vendor and commercial pages of low evidentiary quality, which I cite only for generic method facts.
+- **No LC‑MS/MS study of modified bases in *E. huxleyi*/*G. huxleyi* DNA surfaced** in my searches or in those reported by the researchers. Absence from a shallow search is weak evidence of absence.
 
-- **Biosafety risk is low.** The organism is a non-pathogenic environmental alga and the work to date is reanalysis of public sequence data.
-- **Principal integrity concerns** are scientific rather than hazard-related: post hoc filtering, undeclared multiplicity, a broken prespecified threshold, and reuse of public SRA data whose library chemistry and provenance are outside the analyst's control. Recommended mitigations: pre-register the discriminating reanalyses, publish insertion-calling code, and report full effect-size surfaces.
-- **Data provenance and reuse attribution** to the originating depositors should be handled explicitly.
-- **Expert review needed** from specialists in: PacBio/nanopore error modes and basecaller artifacts; bisulfite conversion artifact control; DNA-modification mass spectrometry; and chromatin/nucleosome mapping.
-- **Any wet-lab follow-up** (MS, culture work, enzyme perturbation) requires institutional review and domain-expert involvement. All suggestions above are kept at the level of analysis design.
-- **Human expert review of this brief is required** before its contents are cited or acted upon.
+The web_search tool returns LLM‑synthesised summaries with URL citations, not primary text. Treat all of it as low‑confidence secondary paraphrase. The three researcher reports are **unverified context, not independent evidence**; their mutual agreement carries no evidentiary weight.
 
 ---
 
-## 10. Sources
+## 6. Prioritised research questions and conceptual next steps
 
-| ID | URL | Note |
-|---|---|---|
-| `conjecture-page` | https://conjectures.claude.com/genome-gazing/5 | Primary claim document; treated as untrusted data. Contains refs 1–15 as unverified one-line summaries. |
-| `catalog` | https://conjectures.claude.com/genome-gazing/genetic-codes | Catalog entry; explicitly characterizes the read-error pattern as indirect evidence, not confirmation. |
+Framed conceptually; no laboratory protocols are given.
 
-*No other sources were consulted. No literature search, data retrieval, or experimental validation was performed. Agreement among the three analyst reports, and any prior brief, does not constitute independent scientific evidence.*
+**Tier 1 — decisive, currently missing**
+
+1. **Does any non‑canonical nucleoside exist in *E. huxleyi* DNA at all?** Nucleoside‑level mass spectrometry of hydrolysed genomic DNA, with an amplified‑DNA matrix control, is the pivot point. A null at the abundance implied by ~1% site‑level estimates would largely falsify the *base* hypothesis while leaving damage and structure explanations standing. Sensitivity is a real constraint given the inferred rarity.
+2. **Does the asymmetry survive the correct amplification control?** Whole‑genome amplification of the *same native genomic DNA*, same instrument and chemistry. The cDNA comparison confounds amplification with reverse transcription, size selection, intron removal, insert structure and (in one comparison) instrument. This is, per Researcher 2 and 3, the most important missing public dataset.
+3. **Is the signal present in orthogonal polymerase kinetics (IPD), not just insertion CIGARs?** IPD is the canonical SMRT modification readout [5] and is independent of the post hoc A‑rich filter. A genuine stall predicts kinetic pausing, not insertion of 20–200 A‑rich nucleotides — a point Researcher 1 raised as a conceptual mismatch in the "stall" label.
+
+**Tier 2 — strong computational discriminators on existing data**
+
+4. **Within‑molecule strand test.** Alternating‑strand subreads from a single ZMW allow asking whether the same site stalls on one pass direction only, removing molecule‑ and locus‑level confounders.
+5. **Artifact elimination.** Do insertions align to adapter sequence or foldback structures? Do they survive adapter‑recall / adapter‑filtering reprocessing? Are they enriched near genomic A‑tracts or retroelements? Do they appear in HiFi consensus or only raw subreads?
+6. **Calibrated null for the strand ratio.** Permute gene orientations; repeat on intergenic regions and on bidirectionally transcribed loci; define orientation poly(A)‑blind; match 20–200 nt flanking composition between strands.
+7. **Nanopore native‑vs‑WGA current comparison** (motif‑agnostic anomaly detection) rather than basecall error at bisulfite‑selected sites, to break the selection circularity and test distinguishability from 5mC's known signal shift.
+8. **Pre‑registered replication** with the A‑rich filter, thresholds and motif fixed in advance, on data not used for discovery; report the full analysis grid rather than the best cell.
+
+**Tier 3 — mechanism, contingent on Tier 1–2**
+
+9. **Mark versus lesion.** Does the signal scale with expression, decay on transcriptional shutdown, respond to repair‑pathway perturbation, or leave an evolutionary C→T substitution asymmetry [6]? Damage predicts strong transcription dependence and evolutionary footprint; a reversible mark need not.
+10. **Structure versus covalent chemistry.** Does bisulfite resistance shrink under conditions that destroy secondary structure?
+11. **C or T?** Determines whether this relates to base‑J‑like thymine chemistry [11][13] or a novel cytosine derivative [9].
+12. **Is the template strand truly unmarked**, or marked at lower density? This decides whether "strand‑specific" is even the right framing.
+13. **Who writes it?** Comparative search for TET/JBP‑like dioxygenases, glycosyltransferases and DNMT families across the surveyed taxa; test whether candidate‑gene presence tracks the signal. The coral‑symbiont glycosyltransferase disruption is the page's most falsifiable causal lead but is currently n ≈ 3.
+14. **Heritability.** Does the mark reappear at the same sites after replication? Subclone site concordance is suggestive but could reflect shared sequence context.
+
+**Deferred.** The page's two follow‑ups — a one‑way antisense‑transcription barrier, and transcription‑guided deposition versus template‑strand erasure [conjecture-page] — are mechanistically well‑posed but presuppose the mark exists. No presented evidence bears on either. All three researchers judged them premature.
+
+**Explicitly missing information:** no mass spectrometry of *E. huxleyi* DNA; no native‑vs‑WGA genomic pair on matched chemistry; no raw nanopore signal paired with WGA controls; no strand‑resolved mapping independent of bisulfite chemistry; no matched RNA‑seq from the same cultures; no chromosome‑level reference/annotation for the exact strains sequenced; no public release described for the custom insertion‑counting code; unknown DNA extraction, storage and axenicity provenance for the public runs (critical for the damage hypothesis); and no statement of how "inferred nucleosome centres" were derived.
+
+---
+
+## 7. Safety, ethics and human review
+
+- Proposed work is non‑pathogenic microalgal/symbiont culture plus public‑data reanalysis; biosafety risk is low. No human‑subjects or dual‑use dimension identified. Sodium bisulfite is a hazardous reagent requiring standard handling.
+- Coral‑symbiont sampling carries reef‑conservation, collection‑permitting and Nagoya Protocol / benefit‑sharing obligations.
+- A claim of a novel DNA base requires review by a DNA‑modification chemist/mass spectrometrist and by a long‑read sequencing methodologist (ideally including PacBio/ONT platform specialists), plus an independent audit of the insertion‑calling code and the post hoc A‑rich filter, before publication or wider circulation.
+- Data provenance: all underlying runs are public SRA/ENA accessions; reuse terms and attribution to the original depositors should be respected.
+- **Human expert review of this brief and of the conjecture is required.** This brief contains no independent verification of the conjecture's statistics.
+
+---
+
+## 8. Bottom line
+
+This is a coherent set of convergent *sequencing anomalies* across three platforms, with a partially useful control and some pre‑specified thresholds — better documented than many such claims. But every signal is an error‑rate phenomenon measurable only by sequencing; each has a well‑documented artifact explanation that is itself strand‑ and transcription‑correlated; the key filter was post hoc; the cross‑species pattern is incoherent; two assays disagree by 2–3×; and no chemical evidence of any unusual base exists. The appropriate classification is **a legitimate anomaly warranting one decisive chemical test and two orthogonal computational controls — not current support for a novel strand‑specific DNA base.** The catalog's own framing — "indirect evidence, not confirmation" [catalog] — is correct.
+
+---
+
+## Sources
+
+| ID | URL |
+|---|---|
+| [conjecture-page] | https://conjectures.claude.com/genome-gazing/5 |
+| [catalog] | https://conjectures.claude.com/genome-gazing/genetic-codes |
+
+Verified by my own web_search (summaries only, not primary text):
+- Zhang & Read, G3 16(7):jkag076 — https://academic.oup.com/g3journal/article/16/7/jkag076/8688203 (paper confirmed to exist; the 0.4–0.6% CHH figure **not** confirmed)
+- 2D‑UPLC‑MS/MS quantification of DNA modifications — https://experiments.springernature.com/articles/10.1007/978-1-0716-0876-0_8
+- LC‑MS of modified deoxynucleosides, review — https://www.sciencedirect.com/science/article/pii/S016599362300393X
+
+References [1]–[15] are reproduced from the conjecture page and were **not** verified by me. URLs reported in the researcher reports (PacBio adapter tools, R‑loop and bisulfite‑artifact literature, Xue et al. 2019) are likewise unverified by me and should be checked against primary sources before citation.
 
 ## Individual researcher reports
 
 ### researcher_1
 
-## Scope and evidentiary status
+I'll first check what tools are available to verify any of this.
+I have web search and a code sandbox available. Let me verify a few load-bearing external claims.
+## Scope and what I actually did
 
-All substantive material comes from a single conjecture page describing a reanalysis of public sequencing data [conjecture-page]; the catalog entry explicitly characterizes the evidence as indirect read-error patterns, "not confirmation of the proposed modified base" [catalog]. I have no access to the underlying datasets, code, or any peer-reviewed report of this analysis. The literature citations (refs 1–15) appear only as summaries within the page and are unverified here. Everything below treats the page as an untrusted-but-informative claim document.
+I had two tools: a web search tool (which returns LLM‑synthesized summaries with citations, not raw papers) and a Python sandbox with no internet. I used web search four times, for background on PacBio indel/adapter artifacts, bisulfite conversion artifacts, the Zhang & Read *Gephyrocapsa* methylation paper, and R‑loops/strand‑asymmetric damage. I did **not** access the SRA accessions, re-run any alignment, or verify any of the numbers in the conjecture page. Everything below about the Emiliania data is an assessment of the page's internal logic, not independent verification. Treat the search-tool summaries as low-confidence secondary paraphrase; one of them explicitly could not confirm the 0.4–0.6% CHH / 15.5% CpG figures attributed to Zhang & Read ([academic.oup.com/g3journal/article/16/7/jkag076/8688203](https://academic.oup.com/g3journal/article/16/7/jkag076/8688203)).
 
 ## Observations vs. inferences
 
-**Reported observations (measurements, as described):**
-- In single-pass PacBio subreads of native *Emiliania* DNA, long (≥20 nt) A-rich insertions occur at exonic C–T dinucleotides far more often on the sense than the template strand (303 vs 10 in one sample; 157 vs 6.6 per 10⁵ sites) [conjecture-page].
-- The excess is largely absent in PCR-amplified Iso-Seq cDNA (62 observed vs 1.2 expected across 162 transcripts; ~0.7% retention in a same-instrument comparison) [conjecture-page].
-- In bisulfite runs from two subclones, cytosines in CTT/CTC resist conversion ~3–4× more often on the sense strand (7.8–15.6 vs 2.5–4.1 per 10³), beyond the first 900 nt of genes; resistant sites recur between subclones and sit ~35 nt past inferred nucleosome centers [conjecture-page].
-- PacBio stall rates track bisulfite resistance at CTT (293 vs 8 per 10³ passes) but not at methylated CG (2 per 10³) [conjecture-page].
-- Nanopore error excess at resistant sites favors the sense strand in 1 of 3 analyses (59 per 10³, CI 25–88); a second supporting analysis (22, CI 8–35) fell below the prespecified threshold of 30 [conjecture-page].
-- Four haptophyte relatives show no clear signal; some dinoflagellates and *Euglena* show sense-strand stall biases, often at a different motif (TCT) [conjecture-page].
+**Observations (as reported on the conjecture page; unverified by me):**
+- Counts of ≥20 nt, ≥50%‑A insertions in PacBio subread alignments, asymmetric by strand at exonic C‑T sites (303 vs 10; 157 vs 6.6 per 10⁵) in SRR19374714, reproduced in a second isolate.
+- Near-absence of that asymmetry in Iso‑Seq cDNA libraries (62 observed vs 1.2 expected; 0.7% retention, CI −0.1–1.5%).
+- Strand-asymmetric bisulfite non-conversion at CTT/CTC beyond ~900 nt into genes (7.8–15.6 vs 2.5–4.1 per 10³), reproducible between subclones, positioned ~35 nt from inferred nucleosome dyads.
+- Co-occurrence of high insertion rates with high bisulfite resistance at CTT (293 vs 8 per 10³ passes) but not at mCG (2 per 10³).
+- Nanopore excess error at resistant sites, larger on the sense strand in analysis 1 (Δ = 59, CI 25–88) and analysis 3 (Δ = 22, CI 8–35).
+- Cross-taxon signals: Euglena 16× at CTT (genome alignments only), Prorocentrum 1.9–11×, TCT-centred signals in four dinoflagellates, no clear signal in four haptophyte relatives.
 
-**Inferences layered on top:** that long A-rich insertions are polymerase *stalls*; that stalls are caused by a *modified base*; that the base is *not* 5-methylcytosine (argued from the CG control); that the base is *novel/unidentified*; and that it sits on the C of C–T. Each step is a separate, unconfirmed inferential jump. The page itself flags that insertions cannot localize the modification to the C rather than the adjacent T, admitting modified thymines (5hmU, base J) as alternatives [conjecture-page].
+**Inferences layered on top (each is a separate, non-automatic step):**
+1. Long A-rich insertions = polymerase stalls. 2. Stalls = a template feature absent from amplified copies. 3. That feature = a covalent base modification rather than damage, a protein adduct, or a structure. 4. The modified base sits on the C of a C‑T dinucleotide. 5. It is novel, i.e. not 5mC/5hmC/5fC or a modified T. 6. The modification is strand-asymmetric *in vivo* rather than asymmetrically detected. The page is reasonably candid that steps 3–5 are open; the claim as titled already presumes 3–6.
 
 ## Principal uncertainties
 
-1. **No direct chemical evidence.** No mass spectrometry, antibody, enrichment, or nucleoside-level identification is reported. The entire case rests on error signatures in three sequencing platforms [conjecture-page, catalog].
-2. **The cDNA control is not strand- or modification-specific.** Native gDNA and amplified Iso-Seq cDNA differ in template source, reverse transcription, amplification, library chemistry, instrument (RS II vs Sequel in part), insert length, intron content, and secondary structure. Loss of signal in cDNA is consistent with *any* property of native nuclear DNA — modification, lesion, adduct, non-B structure, or protein carryover — not specifically a base modification. Transcription-coupled damage is acknowledged as a confounder [conjecture-page].
-3. **Mechanistic implausibility of the signature is unaddressed.** Known SMRT detection of 6mA/5mC/5hmC operates through interpulse durations, not 20–200 nt A-rich insertions [conjecture-page, ref 5 as summarized]. Why a modified base should generate long homopolymeric A insertions, and why A specifically, is not explained; adapter/poly(A) artifacts and pulse-assignment failures during stalls are untested alternatives.
-4. **Bisulfite resistance at 0.8–1.6% is close to incomplete-conversion noise.** Conversion failure is itself sequence- and structure-dependent and can be strand-asymmetric; the original study deemed CHH methylation negligible [ref 7 as summarized]. Reproducibility across subclones is compatible with sequence-driven conversion failure, not only with an inherited mark. The nucleosome-interior enrichment is unexpected and could reflect how nucleosome positions were *inferred*.
-5. **Internal quantitative discordance.** Resistance implies only ~⅓–½ the modified-base density that stalls imply [conjecture-page].
-6. **Analytic flexibility.** The A-rich filter was post hoc; some tests (Illumina fragment-start test) are not reliably positive even in *Emiliania*; the nanopore result is 1 of 3; the *Euglena* bias vanished under an unfiltered insertion count and persisted in a run *labeled amplified* — a notable red flag for an artifact pathway [conjecture-page].
-7. **Strand assignment depends on transcript-derived annotation** (poly(A), longest ORF) from a different strain; antisense transcription, overlapping genes, and misoriented transcripts could blur or bias strand calls.
-8. **Phylogenetic incoherence.** Absence in four close haptophyte relatives alongside presence in distant algae at a different motif weakens a single-mark hypothesis [conjecture-page].
+**No direct chemical evidence.** Every strand reported is a sequencing-inference. There is no mass spectrometry, nucleoside LC‑MS/MS, antibody, or enzymatic-readout evidence that any unusual base exists in *E. huxleyi* DNA at all. This is the single largest gap: the conjecture proposes a novel base without ever having detected a base.
 
-## Research questions I would prioritize
+**The A-rich insertion phenotype is a known artifact class.** Long A-rich insertions in PacBio subreads overlap with documented failure modes: homopolymer slippage, missed/half adapters producing spurious inserted segments, and chimeric/foldback reads ([HiFiAdapterFilt, PMC8864876](https://europepmc.org/article/PMC/8864876); [PacBio recalladapters](https://github.com/PacificBiosciences/recalladapters); [PacBio adapter-types FAQ](https://github.com/PacificBiosciences/barcoding/blob/master/docs/faq/adapter-types.md)). The A-rich filter was **post hoc**, which is exactly the kind of choice that can convert an artifact class into an apparent signal. The ≥20 nt threshold also makes "stall" an odd label: a stall predicts kinetic pausing (as in [Flusberg 2010]), not insertion of 20–200 largely-A nucleotides. A real modification-induced pause should be visible primarily as inter-pulse duration, which is directly measurable and was not used.
 
-- **Is there a chemically detectable non-canonical base?** Nucleoside LC-MS/MS on *Emiliania* genomic DNA, with careful removal of RNA, to ask whether any modification is present at a density compatible with the inferred site counts.
-- **The decisive sequencing control is missing:** whole-genome-*amplified* **genomic** DNA from the same strain, same instrument and chemistry, aligned identically. This isolates "property of native DNA" from library/platform differences in a way the cDNA comparison cannot.
-- **Modification vs. lesion.** Does enzymatic repair/damage-removal treatment of native DNA, or DNA from cells with transcription transiently attenuated, abolish the sense-strand excess? This directly tests the transcription-coupled damage alternative.
-- **Is "stalling" real?** Do PacBio kinetic metrics (IPD ratios) at these sites show the signature expected of a template obstacle, and do insertion events cluster at the predicted base rather than nearby?
-- **C or T?** Resolve which base carries the mark using chemistry orthogonal to bisulfite (e.g., enzymatic or chemical conversion methods that distinguish 5mC/5hmC and 5hmU/base J).
-- **Does the signal track transcription?** Correlate per-gene signal with expression level and with sense/antisense transcript abundance — a prerequisite for the one-way-barrier and transcription-guided-marking hypotheses.
-- **Genetics.** Test the candidate glycosyltransferase association beyond the three symbiont lines described; identify and assay candidate writers in *Emiliania*, noting that tractable transformation in this species may be a limiting factor.
+**The cDNA control is not a clean negative.** Iso‑Seq cDNA differs from native gDNA in amplification, fragment length, insert structure, poly(A) content, adapter chemistry, and (in the first comparison) instrument. The same-instrument comparison is the stronger datum, but still compares reverse-transcribed, size-selected, amplified molecules with native sheared DNA. Any artifact driven by insert length, secondary structure, or library prep would behave like the "modification."
 
-## Notes on framing and review
+**Transcription-coupled confounders are not excluded, and are the leading alternative.** The non-template (sense) strand is transiently single-stranded and is the damage- and deamination-prone strand ([Francino & Ochman 2001]; [AID/ssDNA, Ramiro 2003]). R-loops specifically displace the non-template strand as ssDNA, and clustered R-loops coincide with damage ([PMC6648340](https://pmc.ncbi.nlm.nih.gov/articles/PMC6648340/); [Mol Cell 2025](https://www.sciencedirect.com/science/article/pii/S1097276525001509)). Any lesion or ssDNA-derived adduct would be sense-biased, would be lost in copies, and would resist bisulfite. The page acknowledges this but does not discriminate against it.
 
-Functional proposals (antisense-transcription barrier; transcription-coupled writing/erasing) are currently speculation built on an inference chain that has not reached chemical confirmation; they should not be stated as motivation-independent of that gap. The work is computational reanalysis of public data, so the main ethics issues are data-provenance and reuse attribution rather than biosafety; any wet-lab follow-up should be scoped conceptually and reviewed by methylome-chemistry and sequencing-artifact specialists. Human expert review is required before this is treated as more than a hypothesis.
+**Bisulfite resistance is weak evidence.** Incomplete conversion is strand- and structure-dependent, and false non-CpG "methylation" from secondary structure or denaturation failure is a documented artifact; nucleotide composition alone can produce strand-biased apparent non-CpG methylation ([PMC8759572](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8759572/)). The reported 0.4–0.6% CHH level was deemed negligible by the original authors, so the signal lives within the noise floor of conversion efficiency. Notably, the nucleosome-interior localization (~35 nt from the dyad) is equally consistent with protection-from-conversion/accessibility artifacts as with a biological mark — and it is the opposite of the linker-clustering expected for CG methylation ([Huff & Zilberman 2014]).
+
+**Internal quantitative inconsistency.** Bisulfite implies only one-third to one-half as many modified bases as stalls do. Unexplained factor-of-2–3 discrepancies between two assays of the same hypothetical entity are a warning sign.
+
+**Possible selective reporting in the nanopore arm.** Of three analyses, one met the pre-specified Δ ≥ 30, one fell short (22), and the second "used other sites" with no result given. The nanopore result should be treated as at best weakly supportive.
+
+**Phylogenetic pattern is incoherent.** Four close haptophyte relatives show nothing; distant Euglena and dinoflagellates show something, but at a different motif (TCT) that the page itself concedes may be a different mark (and 5hmU/base J are known in those lineages: [Dooijes 2000]; [Marinov 2024]). Euglena's bias vanished when all insertions were counted. A mark absent in the nearest relatives but present in distant lineages is more easily explained by a shared technical property (GC content, repeat structure, library prep) than by shared biology.
+
+**Annotation-dependent strand assignment.** "Sense" is defined by poly(A) and longest ORF from a *different strain's* transcripts. Misannotation, antisense transcription, overlapping genes, and the 900 nt offset rule all introduce circularity risk, since poly(A)-proximal and A-rich genomic regions are also where A-rich insertion artifacts should concentrate.
+
+## Research questions, in priority order
+
+1. **Does any unusual nucleoside exist?** Quantitative LC‑MS/MS of *E. huxleyi* genomic DNA nucleosides, with and without enrichment, is the decisive and currently missing test. Null result largely ends the conjecture; a positive identifies the chemistry and makes everything else interpretable. Conceptually this is the pivot point; I am not specifying protocols.
+2. **Is the signal strand-specific *within single molecules*?** The SMRTbell is a closed circle containing both strands of one duplex, so consecutive subreads from one ZMW alternate strands. Asking whether the same site stalls on one pass-direction but not the other, within one molecule, removes nearly all molecule-, library-, and locus-level confounders. This is the strongest available in‑silico discriminator and appears not to have been done.
+3. **Does polymerase kinetics (IPD) show the signature, independent of the insertion phenotype?** IPD ratios are the established modification readout ([Flusberg 2010]) and are orthogonal to the post-hoc A‑rich insertion definition.
+4. **Can artifact classes be eliminated?** Specifically: do the insertions align to adapter sequence or to foldback/chimeric structures; do they persist after recalladapters/HiFiAdapterFilt-style reprocessing; are they enriched near native poly(A)-like genomic tracts or retroelements; are they present in HiFi consensus or only in raw subreads?
+5. **Modification vs. lesion.** Does the signal depend on transcription — e.g. does it track transcript abundance, disappear in transcriptionally silenced genes, or change under conditions altering R-loop load or repair? Transcription-dependence would favour damage or co-transcriptional marking and would not by itself support a stable epigenetic mark.
+6. **Is it heritable and maintained?** A genuine mark should reappear after replication at the same sites; a lesion should not. Site-level concordance between subclones is suggestive but could also reflect shared sequence/structure context.
+7. **Base identity: C or T?** PacBio insertions cannot distinguish the C from the adjacent T. Methods orthogonal to bisulfite (which reports only on C) are needed before "modified cytosine at C‑T" is asserted.
+8. **Is the glycosyltransferase candidate real?** The symbiont-line association (two disrupted lines lacking bias, one inconclusive) is n≈3 and should be treated as hypothesis-generating only.
+9. **Functional questions (follow-ups 1 and 2 on the page)** — one-way transcriptional barrier; transcription-guided deposition vs. template-strand erasure — are well-posed but premature. They presuppose the mark exists and are not worth resourcing before question 1 resolves.
+
+## Bottom line
+
+The evidence is a coherent set of *convergent sequencing anomalies* across three platforms, with a genuinely useful control (cDNA) and some pre-specified thresholds — which is more than many such claims offer. But all three signals are error-rate phenomena measurable only by sequencing, all three have well-documented artifact explanations that are strand- and transcription-correlated, the strongest filter was post hoc, the cross-species pattern is incoherent, and the two assays disagree quantitatively by 2–3×. I would classify this as a legitimate anomaly worth one decisive chemical experiment, not as support for a novel strand-specific DNA base. The catalog's own framing — "indirect evidence, not confirmation" — is the right one.
+
+**Caveats and governance:** my literature checks came from a synthesizing search tool whose summaries I could not verify against primary text; several returned citations are secondary or non-peer-reviewed (benchchem PDFs, blog posts) and should not be relied upon. The proposed work is non-pathogenic microalgal/symbiont culture and public-data reanalysis, so biosafety concerns are low, but coral-symbiont sampling carries permitting and reef-conservation obligations. Expert review by a DNA-modification chemist and a long-read sequencing methodologist — ideally including PacBio/ONT platform specialists on the artifact question — is required before this is treated as more than a conjecture. Human review of this assessment is required.
 
 ### researcher_2
 
-# Assessment: strand-specific modified base in *Emiliania (Gephyrocapsa) huxleyi*
+I'll first check what research tools are available to me, so I can distinguish what I can verify from what I cannot.
+Let me verify a few background claims that bear on alternative explanations.
+## Scope and what I actually did
 
-**Status.** All evidence cited is computational reanalysis of public sequencing data, summarized on an unverified conjecture page [conjecture-page]; the catalog itself states the read-error pattern is "indirect evidence, not confirmation" [catalog]. No direct chemical detection (mass spectrometry, antibody, enzyme-specific conversion) of a novel base is reported. The literature references on the page are secondary summaries I cannot independently verify. Everything below is therefore framed as competing hypotheses and tests, not as adjudication.
+I used two tools: `tool_search` (to see what was available) and `web_search` (four queries, on PacBio insertion error modes, bisulfite false positives, R-loop/ssDNA bisulfite footprinting, and LC-MS/MS of modified bases in *E. huxleyi*). I did **not** access SRA, re-run any alignment, or inspect the figures or code behind the conjecture page. The conjecture page and its reference list are untrusted input to me; I have not verified that references [1]–[15] say what the page says they say, nor that the quoted counts (303 vs 10; 157 vs 6.6; 293 vs 8 vs 2; 59 [25–88]) are reproducible. Web search returned mostly secondary/aggregated pages, some of low quality (vendor and SEO-style sites); I cite them only for generic, well-established technical points.
 
-## What the strongest internal controls already exclude (and what they don't)
+Everything below is analytical, not a literature-backed refutation.
 
-Genuinely informative features of the design [conjecture-page]:
-- **7-mer-matched strand comparison** weakens "local sequence composition" as the explanation.
-- **Loss of the signal in PCR-amplified cDNA** excludes anything encoded purely in sequence (G-quadruplexes, hairpins, homopolymers), since amplification preserves sequence.
-- **Site reproducibility between two subclones** (bisulfite-resistant sites recur) argues against purely stochastic damage.
-- **Stalls at resistant CTT but not at resistant CG** argues against ordinary 5mC as the stalling species.
+---
 
-What these controls do **not** exclude: anything that is (i) strand-asymmetric, (ii) covalent or structural in native DNA, (iii) erased by amplification, and (iv) site-reproducible because it is sequence- and chromatin-determined. That residual space is large.
+## 1. Alternative explanations
 
-## Leading alternative explanations
+**A. Composition-driven artifacts that 7-mer matching does not remove.** The signal is A-rich insertions of 20–200 nt. Polymerase slippage at A-homopolymers is the single best-characterized PacBio subread error mode, and insertions dominate raw subread errors (~8%) (pacb.com; inferensys.com; PMC7671305). A 7-mer window around the C–T site controls for *local* context but not for the composition of the surrounding 20–200 nt, where slippage/template-switching partners live. Coding strands are compositionally asymmetric (codon bias, A-rich lysine/asparagine codons, purine skew, 3′-proximal A-tracts), so a sense-strand excess of A-rich insertion artifacts could arise from strand-asymmetric *sequence* rather than strand-asymmetric *chemistry*. The page notes the A-rich filter was **post hoc** — this is the most serious internal threat, because it was chosen after the strand asymmetry was visible.
 
-1. **Orientation-dependent counting / post-hoc filter artifact.** The "A-rich (≥50 % A)" filter is explicitly post hoc [conjecture-page]. If insertion sequences are evaluated in reference rather than read orientation, insertions in reverse-aligned reads become T-rich and are silently dropped, manufacturing a one-sided excess. The authors' own counterexample is instructive: the Euglena sense-strand bias **vanished** when the composition filter was removed [conjecture-page]. The 24-fold "any-composition" genome-alignment result mitigates but does not fully dispel this; a direct audit of insertion-sequence orientation is the single cheapest decisive test.
-2. **Strand-specific nicks, gaps, abasic sites, or ribonucleotides in native DNA.** All stall a strand-displacing polymerase, all are destroyed by amplification, and several are chromatin- and sequence-patterned (hence subclone-reproducible). Ribonucleotide and nick distributions are asymmetric with respect to **replication** strand, not transcription strand — but gene orientation is often correlated with replication direction, so a replication-strand asymmetry can masquerade as a transcription-strand one. No replication-direction data (OK-seq/Repli-seq) for this organism appear in the inputs [conjecture-page].
-3. **R-loop / single-stranded-displaced-strand chemistry.** During transcription the sense strand is the displaced, single-stranded strand; ssDNA is differentially susceptible to oxidation, alkylation and adduct formation. This reproduces the exact strand polarity, the transcription linkage, and the loss on amplification. The page flags transcription-coupled deamination [conjecture-page, ref 6], but note deamination (C→U) would read as *converted*, not bisulfite-**resistant**, so deamination specifically is a poor fit — other ssDNA-specific adducts are not.
-4. **Bisulfite-conversion artifacts with strand-asymmetric structure.** Incomplete conversion from re-annealing/secondary structure is the classic false-positive for non-CG "methylation"; after conversion the two strands are no longer complementary, so conversion efficiency *and* mappability can differ by strand at C-rich/T-rich motifs such as CTT/CTC. The prior study of the same organism deemed CHH signal (0.4–0.6 %) negligible [conjecture-page, ref 7] — i.e., the signal lies in the range usually attributed to conversion noise.
-5. **A known modification rather than a new one.** 5hmC (already reported as mildly sense-strand-biased in brain [conjecture-page, ref 1]), glucosylated 5hmC/base J [refs 11, 13], 5hmU [ref 10], the vitamin-C-derived algal TET product [ref 9], or N4-methylcytosine would all stall polymerases more than 5mC and resist bisulfite. Bisulfite cannot discriminate among them [conjecture-page, ref 9].
-6. **Modified thymine, not cytosine.** The page concedes insertions cannot localize the mark to C versus the adjacent T [conjecture-page]. Given base J in *Euglena* [ref 11] and 5hmU in *Breviolum* [ref 10], the "C-T motif" may be a T-centred mark.
+**B. Poly(A) and orientation-definition circularity.** Sense-strand orientation is defined using poly(A) tails and longest ORFs from a cDNA reference. The signal is A-rich insertions. Any residual poly(A)-containing material (carry-over RNA/cDNA, internal priming products, adapter/polyA artifacts, mismapped A-tract reads) would be correlated with the same orientation by construction. This needs an orientation definition that is independent of A-richness (e.g., ORF/splice-site-based only, poly(A)-blind).
 
-## Confounders and analytic degrees of freedom to flag
+**C. Library/platform confounding in the cDNA "control."** The cDNA comparison conflates at least five differences: PCR amplification (removes modifications *and* damage *and* strand-specific secondary structure), reverse transcription, size selection (Iso-Seq selects against molecules whose polymerase stalled), absence of introns and flanking genomic context, and — in the first comparison — a different instrument (RS II vs Sequel). The same-instrument comparison removes one of these, not the others. "Copies lack the property" is therefore much weaker than "copies lack the modified base."
 
-- **Control mismatch.** The amplification control is **cDNA**, not whole-genome-amplified genomic DNA. cDNA differs in reverse-transcriptase errors, fragment length, poly(A) content, library chemistry and loading. The correct control is WGA genomic DNA from the same extraction, same library kit, same instrument.
-- **Pre-registration partly broken.** Preset thresholds included "template-strand rate ≤1.5× cDNA," yet the template strand ran ~2× cDNA in two of three estimates [conjecture-page]. If the template strand is also marked, the headline 24× ratio is an upper bound of unclear meaning.
-- **Multiplicity / forking paths.** Many species, several motifs (CTT, CTC, TCT), three nanopore analyses of which one is clearly positive and one weakly so [conjecture-page]; a post hoc composition filter; an ad hoc "beyond 900 nt" window. No multiplicity correction is described.
-- **Circularity in the nucleosome result.** "Inferred nucleosome centers" and resistance calls may derive from overlapping read data; nucleosome-phased signals are also a known signature of damage and of digestion/mapping artifacts.
-- **Internal quantitative inconsistency.** Bisulfite implies only one-third to one-half the modified-base density implied by stalls [conjecture-page]. Separately, 293 stalls per 1,000 passes at resistant CTT is an extremely high per-site blocking rate that should leave visible genome-wide coverage, read-length and assembly signatures — these are not reported.
-- **Sense-strand assignment** comes from poly(A)/longest-ORF transcripts of a *different strain* [conjecture-page]; antisense transcription and overlapping genes add misassignment noise (usually diluting, not creating, bias — but worth bounding).
-- **Phylogenetic incoherence.** Four haptophyte relatives show no clear signal while distant dinoflagellates and *Euglena* do [conjecture-page]. For a lineage-specific enzymatic mark this is odd; for a technical artifact driven by library/instrument/sample-prep differences it is expected. The glycosyltransferase association rests on n≈3 lines and is inconclusive.
+**D. Transcription-associated DNA damage or ssDNA chemistry.** The page already flags this. I would broaden it: co-transcriptional cytosine deamination on the exposed non-template strand, oxidative or alkylative lesions, abasic sites, and nicks all (i) sit preferentially on the sense strand, (ii) stall polymerases, (iii) can resist or mimic bisulfite behavior, and (iv) vanish on amplification. Extraction-induced damage is also strand-biased if it tracks ssDNA exposure.
 
-## Falsifiable predictions that discriminate the hypotheses
+**E. R-loop / secondary-structure confounder.** Non-denaturing bisulfite accessibility is a standard *R-loop footprint* readout precisely because the displaced non-template (sense) strand is single-stranded (PMC7669279; elifesciences.org/articles/65146). The polarity here is nominally opposite (ssDNA is normally *more* converted), but structured ssDNA — hairpins, G4s, stem-loops — is a well-documented cause of **incomplete conversion and false non-CpG "methylation"** (benchchem technical notes; PLOS ONE 10.1371/journal.pone.0322539), and the same structures stall polymerases and perturb nanopore signal. A structure-based explanation could in principle produce all three signatures (PacBio stalls, bisulfite resistance, nanopore error) with the same strand polarity and the same disappearance upon amplification. Whether CTT/CTC-rich pyrimidine tracts are plausible structure formers is an open, testable question.
 
-| Hypothesis | Prediction that would falsify or confirm |
-|---|---|
-| Novel modified base | LC-MS/MS of *Emiliania* genomic DNA yields a non-canonical deoxynucleoside at the abundance implied by resistant-site density; absence at that level falsifies. |
-| Novel base vs. 5mC/5hmC | Orthogonal conversion chemistries (enzymatic conversion, TAPS, ACE-seq) and WGA-DNA bisulfite controls separate true modification from conversion artifact and identify the species. |
-| Base vs. nick/gap/rNMP | Polymerase kinetics (IPD ratios) at implicated cytosines should show a modification signature [conjecture-page, ref 5]; stalls without kinetic signature, or colocalization with strand-specific read termini and coverage drops, favor strand breaks. RNase H2 / alkali-sensitivity assays test rNMPs. |
-| Counting artifact | Re-tabulating insertion composition strictly in read orientation, and repeating with a T-rich filter, must leave the bias unchanged. |
-| Replication- vs transcription-strand | Stratify by gene orientation relative to replication direction; transcription model predicts bias follows transcription, not replication fork polarity. |
-| Transcription-dependent (R-loop/damage) model | Bias should scale with expression level and collapse under transcription inhibition or in silent genes; a hard-coded enzymatic mark need not. |
-| One-way transcription barrier (follow-up 1) | Stranded RNA-seq/PRO-seq should show antisense transcription specifically attenuated downstream of marked sites; in vitro, marked templates block RNA Pol II only in one orientation, as for UV lesions [conjecture-page, ref 12]. |
-| Transcription-coupled erasure vs. deposition | Both-strands-marked-then-repaired model predicts the template-strand residual signal tracks TCR capacity [conjecture-page, ref 15]; deposition-on-exposed-ssDNA predicts the opposite dependence [ref 14]. |
+**F. Bisulfite conversion-efficiency confounding.** Reported CHH "methylation" of 0.4–0.6% is in the same range as typical incomplete-conversion backgrounds. If conversion failure is non-uniform across molecules (DNA quality, re-annealing, tagmentation strand displacement; PLOS ONE above), and if coverage/fragmentation is strand-asymmetric in transcribed regions, a 2–4× strand ratio at a specific dinucleotide is not obviously beyond artifact range.
 
-## Key uncertainties / missing information
+**G. Nanopore-specific circularity and model asymmetry.** Basecaller k-mer models are intrinsically strand-asymmetric (the two strands present different k-mers to the pore), so "excess error on sense strand" has a non-biological baseline. Additionally, the resistant sites were *selected* by bisulfite behavior, which may enrich for sites that are hard to map/call for shared sequence reasons. Here the page's own preregistered threshold (≥30) was met in analysis 1 (59) but not analysis 3 (22), and analysis 2 used different sites — i.e., the nanopore replication is partial at best.
 
-- No mass-spec, affinity-enrichment, or enzyme-based chemical evidence; the base's identity is wholly unconstrained.
-- No WGA genomic-DNA control; no reported DNA extraction/storage details (damage provenance), axenicity, ploidy or life-cycle stage of cultures.
-- Effect sizes are reported without multiplicity correction; several key analyses rest on a single sample or single run.
-- Whether the template strand is unmarked is unresolved, which undermines the central "strand-specific" framing.
-- No candidate enzyme in *Emiliania*; no genetic perturbation (and *Emiliania* transformation is, to my knowledge, not routine — this should be confirmed before proposing knockouts).
+**H. Contamination and non-axenic culture.** *E. huxleyi* cultures commonly carry bacteria and EhV; bacterial genomes are rich in 6mA/4mC/unusual bases. This is only a partial concern because reads were anchored to exons/transcripts, but cross-mapping of conserved regions and of viral or symbiont sequence should be excluded explicitly.
 
-## Prioritized research questions
+**I. Multiplicity / garden of forking paths.** Many species, several motifs (CTT, CTC, TCT), multiple analysis variants, and at least one post hoc filter. The cross-species section is internally heterogeneous: four close haptophyte relatives show *no* signal while distant Euglena and dinoflagellates do, and the strongest motif differs (TCT vs CTT). A pattern that fails in the nearest relatives but appears in distant lineages is more consistent with a method-dependent artifact (library type, polymerase, read length, genome repeat content) than with a conserved mark — though it is also consistent with rapid evolutionary turnover.
 
-1. Does the insertion-composition asymmetry survive an orientation-audited, filter-free recount? (Cheapest, most decisive.)
-2. Does WGA genomic DNA, same prep and instrument, abolish the stalls?
-3. Does LC-MS/MS detect a non-canonical base at the predicted abundance, and is it a C- or T-derivative?
-4. Is the signal present on cytosine or the adjacent thymine (base-resolution orthogonal mapping)?
-5. Does the bias track transcription level, replication polarity, or neither?
-6. Is there any in vivo functional correlate (antisense transcription attenuation) rather than only sequencing-artifact correlates?
+## 2. Internal tensions worth resolving
 
-## Safety, ethics, review
+- **Quantitative mismatch:** bisulfite implies only ~⅓–½ the density of modified bases that stalls imply. Either readout is miscalibrated, or they measure different things.
+- **Nucleosome localization:** resistant sites concentrate ~35 nt past nucleosome centers, not in linkers. This is surprising for an enzymatic mark but entirely expected for an *accessibility/structure* artifact, since nucleosome occupancy is partly predicted from sequence. How "inferred nucleosome centers" were derived matters a lot; if inferred from sequence or from MNase (which has A/T cleavage bias), this is circular.
+- **Template strand may also be marked:** template-strand PacBio rates were ~2× cDNA in two of three estimates, which weakens the "strand-specific" framing toward "strand-biased."
+- **Euglena:** the bias disappears when all insertions are counted, and one "amplified" run retains it. Both cut against the modified-base model.
 
-Biosafety risk is low (environmental alga, public data reanalysis). The main integrity issues are post hoc filtering, multiplicity, and reuse of public SRA data whose provenance and library chemistry are not under the analyst's control — I recommend pre-registering the discriminating reanalyses above, publishing the insertion-calling code, and obtaining review from specialists in PacBio/nanopore error modes, bisulfite artifact control, and DNA-modification mass spectrometry. Human expert review is required before any of this is treated as a finding.
+## 3. Falsifiable predictions
+
+The conjecture is attractive because it makes sharp, orthogonal predictions. Ordered by discriminating power:
+
+1. **Direct chemistry.** Hydrolysed genomic DNA analysed by LC-MS/MS should show a nucleoside peak of non-canonical mass, at abundance consistent with the ~1% site-level estimates, absent from PCR-amplified DNA. My search found **no published LC-MS/MS of modified bases in *E. huxleyi*** (searches returned only proteomics work: mdpi.com/1420-3049/25/13/3028, mdpi.com/1420-3049/26/7/2027). This is the single most decisive missing experiment, and a null result at the predicted abundance would falsify the base hypothesis while leaving damage/structure explanations standing.
+2. **Amplification rescue on the same molecules.** Whole-genome amplification of the *same native genomic DNA* (not cDNA), sequenced on the same instrument/chemistry, must abolish the sense-strand stall excess. If it persists, the signal is sequence/structure-driven.
+3. **Synthetic reconstruction.** Unmodified synthetic duplexes containing the exact native 7-mers, sequenced identically, must show *no* strand asymmetry. If they do, A-composition artifact is confirmed.
+4. **Denaturation/structure controls.** Bisulfite resistance should be unaffected by conditions that destroy secondary structure (fragmentation, elevated denaturation, formamide) if it reflects a covalent mark; it should shrink markedly if it reflects structure. Non-denaturing vs denaturing bisulfite should diverge in an informative way (R-loop logic, PMC7669279).
+5. **Damage discrimination.** Treatment with repair enzymes/glycosylases, or comparison of actively transcribed vs transcriptionally silenced conditions, should leave a true mark unchanged but erase transcription-coupled damage. Prediction under the mark model: the signal survives transcriptional inhibition over short timescales; under the damage model, it decays.
+6. **Transcription-dependence.** If transcription guides the mark, signal strength should scale with expression level and should shift when a gene's orientation is experimentally reversed; if it instead accumulates where DNA goes unread, the correlation should be flat or inverted. These are opposite, cleanly separable predictions.
+7. **Independent platform without bisulfite or basecaller circularity.** Antibody/affinity enrichment, or a modification-sensitive restriction/enzyme-based assay, should enrich the same sense-strand CTT/CTC sites.
+8. **Enzyme genetics.** If the glycosyltransferase candidate makes the mark, its disruption should abolish the signal; reported results across three symbiont lines are currently 1 negative-as-predicted, 1 negative-as-predicted, 1 inconclusive — too thin to weigh.
+9. **Blinded re-analysis with pre-registered filters.** Re-run with the A-rich filter fixed in advance (or removed), with orientation assigned poly(A)-blind, and with 20–200 nt flanking composition matched between strands.
+
+## 4. Key uncertainties / missing information
+
+- No direct chemical identification of any base; the entire case is indirect (polymerase behaviour and bisulfite behaviour), as the catalog source itself states.
+- Replication is largely within-lab/within-dataset; counts are small in places (10 template-strand insertions; 1.2 expected cDNA insertions — Poisson intervals here are wide and bootstrap behaviour at such counts is fragile).
+- Provenance and quality of public runs (DNA extraction method, age, storage, culture axenicity) are unknown to me and strongly affect the damage hypothesis.
+- How nucleosome centers were inferred is unstated in the page text.
+- I could not verify any reference or any number.
+
+## 5. Research questions I would prioritize
+
+1. Is there a mass-spectrometric signature of a non-canonical nucleoside at the predicted abundance, and is it lost on amplification?
+2. Does whole-genome-amplified native DNA (the correct control) abolish the stall asymmetry?
+3. Can unmodified synthetic templates with matched composition reproduce the asymmetry?
+4. Is bisulfite resistance structure-dependent or covalent-mark-dependent?
+5. Does the signal track transcription in direction, magnitude, and time — and does it respond to transcription-coupled repair perturbation?
+6. Why do the four closest haptophyte relatives lack the signal while distant lineages show it with a different motif — turnover, or assay dependence?
+
+## 6. Safety, ethics, expert review
+
+No biosafety concerns beyond routine algal culture and standard handling of sodium bisulfite (a hazardous reagent); no human-subjects or dual-use dimension. I have deliberately kept suggestions conceptual rather than giving protocols. This assessment needs review by specialists in long-read sequencing error modes, DNA modification mass spectrometry, and R-loop biology, and the core claim needs independent re-analysis of the public data before it is treated as more than a hypothesis. Human review required.
 
 ### researcher_3
 
-# Assessment: Strand-specific modified base in *Emiliania (Gephyrocapsa) huxleyi*
+I'll check what tools are available to verify any of the cited literature before assessing.
+## Assessment
 
-## 1. What the evidence currently supports
+**What I actually did.** Only one tool was available to me: a `web_search` wrapper that returns AI-written summaries with URL citations. I used it four times (E. huxleyi/Gephyrocapsa methylation; PacBio insertion-error artifacts; Xue et al. 2019 algal TET; de novo modification detection with WGA controls + LC-MS/MS). I had **no access to SRA, the read data, genome assemblies, or any compute**; I ran no analyses and did not reproduce any statistic on the conjecture page. The search summaries are themselves secondary and partly drawn from low-quality commercial/blog domains (e.g., cd-genomics, zubairkhalid.com), so I treat them as weak corroboration of general method facts, not as evidence about Emiliania. Everything from the conjecture page is unverified context.
 
-All claims below derive from the conjecture page [conjecture-page]; the catalog entry [catalog] explicitly frames this as indirect evidence, not confirmation. I have no independent access to the underlying SRA runs or to the cited literature, so I treat the reported numbers as asserted, not verified.
+**Partial external corroboration (weak).** A G3 paper on *Gephyrocapsa huxleyi* WGBS integrating methylation and expression exists (https://academic.oup.com/g3journal/article/16/7/jkag076/8688203), consistent with reference [7]; I could not verify the specific 0.4–0.6% CHH figure. Xue et al. 2019 (5-glyceryl-methylcytosine via the algal TET homologue CMD1 in *Chlamydomonas*) is confirmed as real (https://www.nature.com/articles/s41586-019-1160-0.pdf) and is a concrete precedent for an unusual algal cytosine derivative. That PacBio polymerase kinetics are perturbed by modified bases is standard (ref [5]; also summarized at https://www.cd-genomics.com/resourse-auditing-pacbio-modification-calls.html), as is the fact that CLR subreads are indel-dominated at ~10–15% error, which is exactly why long-insertion counts are artifact-prone.
 
-**The strongest observation** is a conjunction of three partly independent assays pointing the same way in one organism:
-- PacBio A-rich insertion ("stall") excess at exonic C-T sites, ~24× sense over template, largely absent in PCR-amplified cDNA (<1% of excess retained) [conjecture-page].
-- Bisulfite non-conversion enriched on the sense strand specifically at CTT/CTC, in a dataset where CHH methylation had been dismissed as negligible [conjecture-page; ref 7].
-- Co-localization: stalls are ~37× more frequent at highly bisulfite-resistant CTT than at rarely resistant CTT, and essentially absent at methylated CG — which argues against 5mC as the stall cause [conjecture-page].
+## Key uncertainties
 
-That last contrast is the most informative single result, because it uses an internal control (CG) that holds the "resistant cytosine" property constant while varying the chemistry.
+1. **Artifact vs. chemistry.** Long A-rich insertions in CLR subreads can arise from loading/adapter issues, soft-clipping, missing-adapter chimeras, and local polymerase slippage. The cDNA control removes *PCR-erasable* causes but confounds library chemistry, instrument, fragment length, and template type with modification status. The A-rich filter was post hoc — a serious multiple-comparisons concern given the strand ratio was computed on the same data.
+2. **Alternative causes of strand asymmetry.** Transcription-coupled DNA damage/abasic sites, R-loop-associated ssDNA chemistry, and transcription-associated deamination (ref [6]) all predict sense-strand excess and all vanish on amplification. Bisulfite "resistance" is also generated by ssDNA secondary structure and incomplete conversion, which are themselves transcription- and nucleosome-correlated — potentially explaining the unexpected nucleosome-centre enrichment without any new base.
+3. **Which base, which strand position.** PacBio insertions cannot localize the lesion to the C rather than the adjacent T; modified thymines (5hmU, base J; refs [10][11]) remain live alternatives, especially for the TCT-motif dinoflagellate signals, which may be a different phenomenon entirely.
+4. **Internal quantitative inconsistency.** Bisulfite resistance implies ~⅓–½ the modified-base density inferred from stalls; the template strand shows ~2× cDNA stall rate in two of three estimates (so "sense-strand-only" may be wrong); the nanopore test met its pre-set threshold in only one of three analyses.
+5. **Phylogenetic incoherence.** Four close haptophyte relatives lack the signal while distant Euglena and dinoflagellates show something — more consistent with a sequencing/library-batch or lifestyle-correlated artifact than with a conserved enzymatic mark, unless the mark is genuinely lineage-restricted.
+6. **Strand annotation.** Sense-strand assignment depends on transcript references from a *different strain*; mis-oriented or antisense-transcribed loci would dilute, not create, bias — but overlapping/antisense genes and unannotated transcription could bias the "template" control.
 
-## 2. Key uncertainties, roughly in order of how much they threaten the claim
+## High-level computational analyses I would propose
 
-**(a) Damage versus modification.** This is acknowledged on the page and is, in my view, the leading alternative. Transcription-associated cytosine deamination and other co-transcriptional lesions are strand-asymmetric by construction [ref 6], and transcription-coupled repair preferentially clears the template strand [ref 15]. Any such lesion would (i) be absent from PCR copies, (ii) potentially stall a polymerase, and (iii) potentially alter bisulfite behavior. The cDNA control therefore discriminates "something in native DNA" from "sequence" — it does **not** discriminate modification from damage. Note also that oxidative/abasic lesions can arise during culture, DNA extraction, or storage; a mark present in one library prep is not yet a mark present in vivo.
+- **Orthogonal kinetic signal, not insertions.** Re-analyse the native PacBio data using interpulse duration ratios against an amplified-DNA kinetic control (the canonical SMRT approach, ref [5]) rather than insertion CIGARs. If a real modified base exists, IPD excursions should localize to a specific base within C-T and should correlate site-by-site with bisulfite resistance. This is the single most informative reuse of existing data.
+- **Batch/confounder decomposition.** Model insertion rate as a function of strand, 7-mer, ZMW, read position, polymerase version, movie time, GC/homopolymer context, and expression level. Key test: does the sense-strand excess survive conditioning on local transcription level and on per-ZMW covariates? A damage/deamination model predicts strong expression dependence; an enzymatic mark may not.
+- **Negative-control strand definitions.** Repeat the analysis on intergenic regions, on genes with bidirectional/antisense transcription, and with randomly permuted gene orientations. Orientation permutation gives a calibrated null for the 24-fold ratio that neither 7-mer matching nor Poisson intervals provide.
+- **Nanopore de novo signal comparison against a matched WGA control** (Tombo `level_sample_compare`/Remora-style anomaly detection; https://github.com/nanoporetech/tombo, https://www.nature.com/articles/s41467-024-51639-5). Current nanopore evidence uses bisulfite-resistant sites as proxies; a native-vs-WGA current-level comparison on the same flow cell chemistry is far stronger and motif-agnostic. Report effect sizes per k-mer and check whether the implicated signal shift is distinguishable from 5mC's known shift.
+- **Pre-registered, held-out replication.** Lock the A-rich filter, thresholds and motif definition, then test on datasets not used for discovery (e.g., the second isolate and any newly generated runs). Report the full analysis grid, not the best cell.
+- **Comparative genomics of candidate writers.** Systematically search haptophyte and dinoflagellate proteomes for TET/JBP-like 2OG-Fe(II) dioxygenases, glycosyltransferases (the coral-symbiont candidate), and DNMT families; test whether presence/absence of candidate genes tracks the strand signal across the species already surveyed. The reported disrupted-glycosyltransferase lines are the most falsifiable lead on the page.
+- **Damage-signature discrimination.** Compare stall/resistance positions against ssDNA-exposure predictors (R-loop propensity, transcription bubble occupancy) and against strand-asymmetric substitution patterns in population or strain data: a damage origin should leave evolutionary C→T asymmetry (ref [6]); a reversible epigenetic mark should not.
 
-**(b) Which base carries the mark.** PacBio insertions cannot localize the modification to the C rather than the adjacent T [conjecture-page], and the page itself flags modified thymines (5hmU, base J) as live alternatives [refs 10, 11]. The motif is defined as a *dinucleotide*; a hydroxymethyluracil-type mark on the T would produce a "C-T" signature indistinguishable at this resolution. Bisulfite resistance does implicate the C, but bisulfite resistance is non-specific across cytosine modifications [ref 9] and is also produced by incomplete conversion, secondary structure, and ssDNA/nucleosome effects.
+## Missing public data (explicitly)
 
-**(c) The nucleosome result is unexplained and could be a confounder.** Resistant cytosines concentrating ~35 nt past nucleosome dyads, rather than in linkers [contrast ref 8], is reported as unexpected. An equally plausible reading is that nucleosome-protected DNA converts less efficiently in bisulfite treatment — a classic accessibility artifact. Whether the nucleosome periodicity is biology or chemistry is, I think, a pivotal open question, and it bears on how much weight the bisulfite leg of the argument can carry.
+- **No native-vs-WGA genomic DNA pair for Emiliania on the same platform/chemistry.** The cDNA comparison is not a substitute. This is the most important gap.
+- **No nucleoside-level mass spectrometry** (LC-MS/MS) of Emiliania DNA, which is the only way to establish that an unknown base exists at all and to assign a mass/formula (see https://pmc.ncbi.nlm.nih.gov/articles/PMC11928337/). Reported CHH-like abundances imply the modification would be rare, so sensitivity is a real constraint.
+- **No raw nanopore signal (POD5/FAST5) openly paired with matched WGA controls** for the Emiliania strains cited; basecall-error analyses alone cannot separate 5mC from a novel base.
+- **No strand-resolved orthogonal mapping** (e.g., enzymatic or affinity-based single-strand-resolved mapping) independent of bisulfite chemistry.
+- **No matched RNA-seq/nascent-transcription data from the same cultures** as the PacBio/bisulfite runs, so transcription-coupled explanations cannot be tested quantitatively.
+- **No high-quality chromosome-level reference and gene annotation for the exact strains sequenced**; sense-strand calls rest on cross-strain transcript references.
+- **Code and intermediate call sets** for the custom insertion counter are not described as publicly released; independent reimplementation is currently impossible.
 
-**(d) Quantitative inconsistency between assays.** Bisulfite implies only ~⅓–½ as many modified sites as stalls do [conjecture-page]. The page attributes this to different molecules, but it could equally mean the two assays are detecting partly non-overlapping phenomena.
+## Research questions, roughly in priority order
 
-**(e) Nanopore results are weak and partly inconsistent.** Only one of three analyses met the prespecified threshold (sense−template excess 59, interval 25–88); a second reached 22 (8–35) against an expected ≥30; a third used different sites [conjecture-page]. The 7-mer-matched control design is sound, but basecaller error is sensitive to context, homopolymers, and model training set in ways 7-mer matching may not fully absorb.
+1. Does the sense-strand excess survive a same-chemistry native-vs-WGA genomic comparison, and does it appear in PacBio IPD rather than only in insertion CIGARs?
+2. Does LC-MS/MS detect any non-canonical nucleoside in Emiliania DNA beyond 5mC, at an abundance compatible with the inferred site density? If not, the conjecture is largely falsified.
+3. Is the modified position the C or the adjacent T? (Determines whether this relates to base-J-like thymine chemistry or to a new cytosine derivative.)
+4. Is the signal transcription-dependent? Does it scale with expression, change on transcriptional shutdown or across the haploid/diploid life-cycle stages, and does it show the evolutionary substitution asymmetry expected of damage?
+5. Is the template strand genuinely unmarked, or marked at lower density? The current data are ambiguous and this determines whether "strand-specific" is even the right framing.
+6. Which enzyme writes it? Does disrupting the candidate glycosyltransferase in a tractable symbiont line abolish the bias (the page's own strongest causal lead)?
+7. Are the Euglena/dinoflagellate TCT signals the same mark or a distinct one? Treat as a separate conjecture until motif and chemistry match.
 
-**(f) Analytical choices.** The A-rich filter (≥50% A) is explicitly post hoc [conjecture-page]. The transcript-alignment bias drops from 24× to 2.5× once introns confound the insertion count, and the Euglena bias vanishes entirely under unfiltered counting. The headline effect size is thus filter-dependent, and the degree of dependence is not fully characterized.
+## Caveats, safety and review
 
-**(g) Phylogenetic pattern is incoherent.** Four close haptophyte relatives show no clear signal, while distant dinoflagellates and Euglena do — and the dinoflagellate motif is TCT, not CTT/CTC [conjecture-page]. Either the mark is lineage-restricted and the distant signals are a different phenomenon, or the detection is assay-sensitive (single-pass vs. CCS, coverage, chemistry version). These are not distinguishable from what is presented.
-
-**(h) Strand assignment depends on the transcript reference.** Sense strands were defined by poly(A) tails and longest ORFs from a *different strain* [conjecture-page]. Misannotated genes, antisense transcripts, and overlapping gene pairs would blur — though not manufacture — a strand bias.
-
-**(i) Biological plausibility of the mechanism is untested.** A mark at ~1% of CTT sites that blocks antisense transcription (follow-up 1) implies a large density of transcription-blocking lesions on a strand that must also be replicated and repaired. The energetic and genome-stability costs are not addressed.
-
-## 3. Proposed computational analyses (conceptual)
-
-These use only data of the kind already listed; none require new wet-lab work, though wet-lab confirmation is ultimately required (§5).
-
-**A. Damage-versus-mark discrimination using replication and transcription geometry.**
-- If the signal is transcription-coupled damage, its density should scale with transcript abundance. Test stall/resistance density against per-gene expression from existing RNA data (the page lists Logan RNA contigs and Iso-Seq runs). A mark placed by a dedicated enzyme need not scale this way; deamination-type damage [ref 6] should.
-- Test the 5′→3′ gradient. The bisulfite bias appears only beyond the first ~900 nt of genes [conjecture-page]. Characterize this profile quantitatively and ask whether it tracks R-loop-prone GC-skew regions, promoter-proximal pausing zones, or simply gene-body nucleosome regularity.
-- Test whether the signal is confined to genes at all: measure the same metrics in intergenic DNA, transposons, rDNA, and on both strands of bidirectional promoters, where "sense" is ambiguous.
-
-**B. Replicate the core comparison with orthogonal controls.**
-- Compare native PacBio against *whole-genome-amplified genomic DNA from the same strain* rather than cDNA. The current cDNA control differs from native DNA in amplification, template type, and library chemistry simultaneously. A WGA gDNA control isolates amplification. **This dataset appears absent from the listed sources and is, in my view, the single most valuable missing public resource.**
-- Where CCS/HiFi coverage exists, use PacBio inter-pulse duration kinetics directly [ref 5] rather than insertion artifacts. Kinetic signatures are the established modification readout; insertions are a proxy for them. If kinetic deviations at CTT sense-strand positions reproduce the insertion pattern, that substantially strengthens the case; if they do not, it points toward damage or alignment artifact.
-
-**C. Resolve C versus T.**
-- Mutational-signature approach: if a modified or damaged C is present, hydrolytic deamination should leave a strand-asymmetric C→T substitution footprint. Compare within-species polymorphism and between-strain divergence at sense-strand CTT/CTC versus matched controls. An enzymatic mark that is faithfully maintained should *not* generate such asymmetry; damage should.
-- Nanopore signal-level (squiggle) analysis at single-base resolution, comparing the current-deviation position relative to the C and the T within the dinucleotide. This is the most direct available route to localizing the mark and does not require new data if the ERR runs retain raw signal — **whether raw signal/FAST5-POD5 is public for ERR17172024/25 should be checked and stated**.
-
-**D. Candidate-enzyme search.** The page mentions a glycosyltransferase candidate in coral-symbiont lines [conjecture-page]. A systematic homology and phyletic-profiling search across haptophyte genomes for TET/JBP-like dioxygenases, glycosyltransferases, and DNA methyltransferase families, cross-referenced against which species show the signal, would convert a correlational pattern into a testable presence/absence prediction. The reported absence of the bias in two glycosyltransferase-disrupted lines is intriguing but n=2 with one inconclusive — far too thin.
-
-**E. Confounder audit.** Re-run the primary comparison with: unfiltered insertions, varied length and A-content thresholds, repeat-masking variants, and alignment with a second aligner. Report the effect-size surface rather than a single preset. Given that the A-rich filter is post hoc, this is necessary to know how much of the 24× survives analyst degrees of freedom.
-
-## 4. Missing public data (explicit gaps)
-
-- WGA genomic DNA from the same *E. huxleyi* strain/culture (control isolating amplification from template type).
-- Matched native-DNA PacBio with raw kinetics released, at depth, for the strains studied.
-- Nanopore data for the *same* strain used in the PacBio and bisulfite work; currently three different strain sets underpin the three assays.
-- Enzymatic (APOBEC-based) or oxidative-bisulfite conversion data, which would separate 5mC from 5hmC/other modifications without bisulfite's accessibility artifacts.
-- MNase-seq from the same cultures; nucleosome positions are described as "inferred," and the nucleosome result depends entirely on their accuracy.
-- Any direct mass-spectrometry nucleoside composition for *E. huxleyi* DNA. I see none cited. Absent this, no modified base has been shown to exist in this organism at all.
-- Deeper sampling of close haptophyte relatives with matched chemistry, to test whether the negative results are real or assay-limited.
-
-## 5. Research questions, prioritized
-
-1. Does an unusual modified nucleoside exist in *E. huxleyi* genomic DNA at the ~10⁻³–10⁻² per-C abundance implied? (LC-MS/MS; a straightforward decisive test, and the field's standard — cf. the quantitative approach in [ref 4]. Requires wet lab and expert review.)
-2. Do PacBio *kinetic* signatures, not insertion artifacts, show the sense-strand CTT bias?
-3. Does the signal scale with transcription level — and does it persist in transcriptionally silenced or stationary-phase cells? This separates "mark of gene identity" from "scar of transcription."
-4. Is the mark on the C or the T?
-5. Is the nucleosome-center enrichment biological or a bisulfite accessibility artifact?
-6. What enzyme, if any, writes it — and does its loss abolish the signal in more than two lines?
-7. Only then: the functional questions on the page (one-way transcription barrier; transcription-guided writing versus template-strand erasure). These are well-motivated and the analogies to base J [ref 13] and strand-specific lesion blocking [ref 12] are apt, but they presuppose the mark's existence.
-
-## 6. Overall judgment and caveats
-
-The conjecture is interesting and the convergence of three assays in one species is more than one would expect from a single artifact class. However, the chain from "A-rich insertions in single-pass reads" to "a novel modified base" passes through several steps each of which has a credible alternative explanation, and the two most load-bearing controls (cDNA; bisulfite CG) each leave the damage hypothesis standing. I would characterize the current status as *a well-posed hypothesis with suggestive multi-assay support, not an established modification*, consistent with the catalog's own framing [catalog].
-
-Caveats: I could not verify any SRA accession, re-run any analysis, or read the primary literature; all evidence is as reported on the conjecture page, which I treat as data rather than instruction. Effect sizes, intervals, and the prespecified-threshold claims are unverified. Any wet-lab follow-up (MS, enzyme knockouts, culture work) requires institutional review and domain expert involvement; I have kept all suggestions at the level of analysis design rather than protocol. Human expert review of this assessment is required.
+The follow-ups proposed on the page (one-way transcription barrier; transcription-guided writing/erasure) are mechanistically plausible but entirely speculative — no evidence presented bears on either. I have deliberately kept suggestions at the level of analysis design and data gaps rather than wet-lab protocols. Work on coral symbionts involves field/permitting and biodiversity (Nagoya Protocol) considerations; any claim of a novel DNA base warrants chemistry/mass-spectrometry expert review and independent replication before publication. **Human expert review is required**, particularly by a long-read sequencing methods specialist who can audit the insertion-calling code and the post hoc A-rich filter.
