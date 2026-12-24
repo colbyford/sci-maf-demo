@@ -33,6 +33,9 @@ az login
 export FOUNDRY_PROJECT_ENDPOINT="https://YOUR-RESOURCE.services.ai.azure.com/api/projects/YOUR-PROJECT"
 export FOUNDRY_MODEL="YOUR-MODEL-DEPLOYMENT"
 
+## Optional: enable an existing Foundry Toolbox in this project
+export TOOLBOX_NAME="YOUR-TOOLBOX-NAME"
+
 ## See available conjectures
 python research.py --list --catalog catalogs/catalog.json
 ```
@@ -67,6 +70,26 @@ Use different paths for input and output to preserve the earlier brief. Reuse th
 
 Progress messages appear on stderr, including page fetching, agent call starts and completions, synthesis, and a waiting message every 15 seconds while research is pending. Waiting messages confirm that the application is waiting, not that the model is making progress. The Markdown brief remains on stdout, so it can also be redirected to a file.
 
+When `TOOLBOX_NAME` is set, the researchers, coordinator, and Magentic manager
+can use tools in that existing Foundry Toolbox. The signed-in identity needs
+access to the toolbox and its connected resources. The name must be a non-empty
+single URL path segment containing only letters, digits, `.`, `_`, `~`, or `-`
+(but not `.` or `..`). Unset it to run without tools. Toolbox connection errors
+stop the run. The CLI uses MCP's legacy handshake because Foundry can negotiate
+MCP `2026-07-28` while returning an older `tools/list` response without `cacheScope`,
+`resultType`, and `ttlMs`. No Toolbox changes are needed.
+
+For this example, **all discovered Toolbox tools are automatically
+approved locally**, overriding their Toolbox approval metadata, including for
+tools added later. Foundry permissions and server-side policies still apply.
+The CLI cannot grant OAuth consent. Complete any required consent in Foundry
+before running the example.
+
+Toolbox tools can send supplied material to connected services and may perform
+actions or incur charges without prompting. Enable only tools and connections
+you trust, and review their permissions and server-side policies. Tool output
+and citations require independent verification.
+
 ## Pick another conjecture
 
 Browse the catalog and add an entry to a local JSON list following the shape of [`examples/catalog.json`](examples/catalog.json). Use your own unique ID, a title, the claim, the conjecture page's HTTP(S) `url`, and source objects with unique IDs, HTTP(S) URLs, and evidence summaries. Then select it using `--catalog path/to/catalog.json --conjecture YOUR-ID`. Only supply material you are allowed to use.
@@ -75,7 +98,7 @@ The bundled catalog contains a few examples, not the entire online catalog. The 
 
 The catalog contains **unconfirmed conjectures**, not established findings. Fetching one page is not a literature search or experimental validation. References must be independently verified. Review the original sources, model output, and any safety, ethics, or institutional requirements before taking action.
 
-Prompt instructions are not a security boundary. The agents cannot browse beyond the page fetched by the application or execute experiments. The brief is a starting point for a scientist's review, not verified scientific advice, and agent consensus is not independent evidence.
+Prompt instructions are not a security boundary. Without a Toolbox, the agents cannot browse beyond the page fetched by the application or execute experiments; with a Toolbox, their capabilities depend on its configured tools. The brief is a starting point for a scientist's review, not verified scientific advice, and agent consensus is not independent evidence.
 
 ## Local tests
 
