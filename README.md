@@ -2,7 +2,7 @@
 
 <h3 align="right">Colby T. Ford, Ph.D.</h3>
 
-This repository demonstrates scientific workflows using the Microsoft Agent Framework.
+This repository demonstrates scientific workflows using the Microsoft Agent Framework and accompanies this blog post: https://medium.com/@colbyford/3b3418a6329c
 
 For this demo, select an idea from [Claude Conjectures](https://conjectures.claude.com/) and assign 1-8 research agents to work on it using a selectable Microsoft Agent Framework orchestration. The output includes a synthesized brief and the researcher contributions.
 
